@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>服务器地图 · 归野 Wiki</title>
+    <meta name="description" content="归野生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查。" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" aria-label="切换导航">
+        <i class="fas fa-bars"></i>
+        <span style="font-size:0.8rem;font-weight:500;">菜单</span>
+    </button>
+
+    <!-- 遮罩 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== 侧边栏 ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cube"></i>
+            <span>归野 Wiki</span>
+            <small>v3.0</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-compass" style="margin-right:0.4rem;"></i> 导航</div>
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
+                <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a class="active" href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
+                <a href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-link"></i> 快捷</div>
+                <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
+                <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
+                <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
+            </div>
+        </nav>
+
+        <div style="padding:1rem 1.5rem;font-size:0.7rem;color:#8b949e;border-top:1px solid #2d333b;margin-top:auto;text-align:center;">
+            <i class="fas fa-code-branch"></i> 最后修订 · 2026
+        </div>
+    </aside>
+
+    <!-- ===== 主内容 ===== -->
+    <main class="main" id="top">
+
+        <div class="page active" id="page-map">
+            <header class="page-header">
+                <h1><i class="fas fa-map"></i> 服务器地图</h1>
+                <div class="subtitle">
+                    <i class="fas fa-map-pin"></i> <span data-cfg="server.world">归野 · 生存大陆</span>
+                    <span class="badge"><i class="fas fa-crosshairs"></i> 交互式</span>
+                    <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
+                        <i class="far fa-clock"></i> 2026-12-11
+                    </span>
+                </div>
+            </header>
+
+            <!-- 状态说明 -->
+            <div class="map-notice" id="mapNotice">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>坐标示意地图</strong>：按真实坐标系绘制，可拖拽、缩放、测距。
+                    <span id="liveMapSlot">实时渲染（BlueMap）待接入；在 <code>js/config.js</code> 填 <code>map.url</code> 后自动切换。</span>
+                </div>
+            </div>
+
+            <!-- 工具栏 -->
+            <div class="map-toolbar">
+                <div class="mg-group" role="group" aria-label="工具">
+                    <button class="map-btn active" type="button" data-tool="pan" title="拖动画布">
+                        <i class="fas fa-hand-paper"></i><span>拖动</span>
+                    </button>
+                    <button class="map-btn" type="button" data-tool="ruler" title="点击两点测量直线距离">
+                        <i class="fas fa-ruler-combined"></i><span>测距</span>
+                    </button>
+                    <button class="map-btn" type="button" data-tool="radius" title="点击放置中心，检查 1024 / 512 格覆盖">
+                        <i class="fas fa-bullseye"></i><span>覆盖圈</span>
+                    </button>
+                </div>
+
+                <div class="mg-group">
+                    <button class="map-btn" type="button" id="zoomIn" title="放大"><i class="fas fa-plus"></i></button>
+                    <button class="map-btn" type="button" id="zoomOut" title="缩小"><i class="fas fa-minus"></i></button>
+                    <button class="map-btn" type="button" id="mapReset" title="回到主城视图"><i class="fas fa-compress"></i><span>复位</span></button>
+                    <button class="map-btn" type="button" id="clearMarks" title="清除测距与覆盖圈"><i class="fas fa-eraser"></i><span>清除</span></button>
+                </div>
+
+                <form class="map-goto" id="gotoForm" autocomplete="off">
+                    <label for="gotoX">X</label>
+                    <input id="gotoX" type="number" step="1" value="0" inputmode="numeric" />
+                    <label for="gotoZ">Z</label>
+                    <input id="gotoZ" type="number" step="1" value="0" inputmode="numeric" />
+                    <button class="map-btn" type="submit"><i class="fas fa-crosshairs"></i><span>定位</span></button>
+                </form>
+            </div>
+
+            <!-- 地图舞台 -->
+            <div class="map-stage" id="mapStage">
+                <canvas id="mapCanvas" aria-label="服务器坐标地图"></canvas>
+
+                <div class="map-hud">
+                    <span id="hudCoords">X 0 · Z 0</span>
+                    <span class="hud-sep">|</span>
+                    <span id="hudScale">1 格 = 0.50 px</span>
+                </div>
+
+                <div class="map-tip-line" id="mapTipText">按住拖动可平移，滚轮缩放</div>
+
+                <div class="map-poi-card" id="poiCard" hidden>
+                    <button class="poi-close" type="button" id="poiClose" aria-label="关闭"><i class="fas fa-times"></i></button>
+                    <div class="poi-card-title" id="poiTitle">—</div>
+                    <div class="poi-card-coord" id="poiCoord">X 0 · Z 0</div>
+                    <div class="poi-card-desc" id="poiDesc"></div>
+                    <button class="btn-copy-wide" type="button" id="poiCopy"><i class="fas fa-copy"></i> 复制坐标</button>
+                </div>
+            </div>
+
+            <!-- 图例 -->
+            <div class="map-legend-row">
+                <span class="lg-item"><i class="lg-dot spawn"></i> 主城 / 出生点</span>
+                <span class="lg-item"><i class="lg-dot town"></i> 城镇</span>
+                <span class="lg-item"><i class="lg-dot rail"></i> 车站</span>
+                <span class="lg-item"><i class="lg-dot metro"></i> 地铁站</span>
+                <span class="lg-item"><i class="lg-line"></i> 铁路 / 地铁线</span>
+            </div>
+
+            <!-- 双栏信息 -->
+            <div class="map-info-grid">
+                <div class="home-card">
+                    <div class="card-title"><i class="fas fa-location-arrow"></i> 坐标快捷定位</div>
+                    <div class="card-body">
+                        <div class="poi-list" id="poiList">
+                            <!-- 由 js/map.js 渲染 -->
+                        </div>
+                        <div class="info-note">
+                            <i class="fas fa-info-circle"></i> 点位数据在 <code>js/map.js</code> 顶部的 <code>MAP_DATA</code> 里维护，加上一行坐标就能出现在地图和这个列表里。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-card">
+                    <div class="card-title"><i class="fas fa-book-open"></i> 怎么用</div>
+                    <div class="card-body">
+                        <ul class="map-help">
+                            <li><strong>拖动</strong>：按住画布拖动；滚轮或右上 <i class="fas fa-plus"></i> / <i class="fas fa-minus"></i> 缩放。</li>
+                            <li><strong>测距</strong>：切到「测距」，点两个点，立刻显示直线距离（格）。用来核对站距、通勤距离最方便。</li>
+                            <li><strong>覆盖圈</strong>：切到「覆盖圈」，点一下城镇中心，会画出 <span style="color:#cf222e;font-weight:600;">1024 格</span> 与 <span style="color:#d4a72c;font-weight:600;">512 格</span> 两个圈，对应城镇篇「高铁覆盖」规则。</li>
+                            <li><strong>坐标</strong>：右上角会实时显示鼠标所在坐标，也可以输入 X / Z 直接定位。</li>
+                        </ul>
+                        <div class="info-note">
+                            <i class="fas fa-map-marker-alt"></i> 规则依据：城镇中心 <strong>1024 格</strong>内须有高铁站；超过 <strong>512 格</strong>须配通勤连接。<a href="rules.html#acc-town" class="link-icon">查看城镇篇</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-card" style="margin-top:1.2rem;">
+                <div class="card-title"><i class="fas fa-layer-group"></i> 关于实时地图</div>
+                <div class="card-body">
+                    <p>本页不依赖服务器插件，纯前端按坐标绘制，所以<strong>任何时候都能打开</strong>。如果你希望看到真实地形渲染（建筑、地形、玩家位置），需要在服务器端安装 <strong>BlueMap</strong> 或 <strong>squaremap</strong>，开放网页端口后把地址填进 <code>js/config.js</code> 的 <code>map.url</code>，本页与首页都会自动切换为实时地图。</p>
+                    <div class="info-note">
+                        <i class="fas fa-server"></i> 当前检测：<code>zjt.rainplay.cn</code> 的 8100 / 8123 / 8080 等常见地图端口<strong>均未开放</strong>，因此暂无可嵌入的实时渲染。
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <span>
+                <i class="fas fa-cube"></i> 归野 · 生存服务器
+                <span style="margin:0 0.5rem;">·</span>
+                <i class="fab fa-qq"></i> 服主 QQ：3648142170
+            </span>
+            <span>
+                <i class="fas fa-code-branch"></i> 基于 OI-Wiki 风格构建
+                <span style="margin:0 0.4rem;">·</span>
+                <a href="#" id="backToTop"><i class="fas fa-arrow-up"></i> 回到顶部</a>
+            </span>
+        </footer>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

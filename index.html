@@ -31,6 +31,7 @@
                 <a class="active" href="index.html"><i class="fas fa-home"></i> 首页</a>
                 <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
                 <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
                 <a href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
             </div>
 
@@ -319,18 +320,19 @@
                     <div class="home-card" style="margin-bottom:1.2rem;">
                         <div class="card-title">
                             <i class="fas fa-map"></i> 服务器地图
-                            <a href="#" id="mapLink" target="_blank" rel="noopener" class="link-icon" style="margin-left:auto;font-size:0.8rem;font-weight:400;display:none;">
-                                打开地图 <i class="fas fa-external-link-alt"></i>
-                            </a>
+                            <span class="card-actions">
+                                <a href="#" id="mapLink" target="_blank" rel="noopener" class="link-icon" style="display:none;">实时地图 <i class="fas fa-external-link-alt"></i></a>
+                                <a href="map.html" class="link-icon">进入地图 <i class="fas fa-arrow-right"></i></a>
+                            </span>
                         </div>
                         <div class="card-body">
                             <iframe id="mapFrame" title="服务器动态地图" loading="lazy"
                                     style="display:none;width:100%;height:220px;border:1px solid var(--border-light);border-radius:8px;"></iframe>
                             <div class="map-placeholder" id="mapPlaceholder">
                                 <i class="fas fa-map-signs"></i>
-                                <div>动态地图部署中</div>
-                                <div style="font-size:0.8rem;margin-top:0.2rem;">当前世界：<span data-cfg="server.world">归野 · 生存大陆</span></div>
-                                <div style="font-size:0.75rem;margin-top:0.1rem;color:#8b949e;">主城坐标 0, 64, 0</div>
+                                <div>交互式坐标地图已上线</div>
+                                <div style="font-size:0.8rem;margin-top:0.2rem;">当前世界：<span data-cfg="server.world">归野 · 生存大陆</span> · 主城 0, 64, 0</div>
+                                <a href="map.html" class="map-open-btn"><i class="fas fa-crosshairs"></i> 打开地图</a>
                             </div>
                         </div>
                     </div>

@@ -31,6 +31,7 @@
                 <a href="index.html"><i class="fas fa-home"></i> 首页</a>
                 <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
                 <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
                 <a class="active" href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
             </div>
 
@@ -191,12 +192,14 @@
                     <div class="accordion-item">
                         <div class="accordion-header" data-target="faq-map">
                             <span class="accordion-icon"><i class="fas fa-map"></i></span>
-                            <span class="accordion-title">服务器动态地图在哪看？</span>
-                            <span class="accordion-badge">建设中</span>
+                            <span class="accordion-title">服务器地图在哪看？</span>
+                            <span class="accordion-badge">已上线</span>
                             <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                         </div>
                         <div class="accordion-body" id="faq-map">
-                            <p>动态地图（BlueMap / Dynmap 一类）正在部署中，接入后首页「服务器地图」卡片会出现「打开地图」入口，并支持直接内嵌浏览。</p>
+                            <p>打开 <a href="map.html" class="link-icon">服务器地图</a> 即可。它按真实坐标系绘制，支持拖拽平移、滚轮缩放、<strong>两点测距</strong>和 <strong>1024 / 512 格覆盖圈</strong>检查，不依赖任何服务器插件。</p>
+                            <p>想核对城镇与高铁站的距离时特别好用：切到「测距」点两点，或者切到「覆盖圈」点一下城镇中心，就能看到 1024 格和 512 格的边界。</p>
+                            <p>如果需要看到真实地形与建筑渲染（BlueMap / squaremap 那种），需要服务器端安装插件并开放网页端口；接入后在 <code class="code-inline">js/config.js</code> 填 <code class="code-inline">map.url</code>，首页与地图页会自动切换。</p>
                             <p>当前世界：<span data-cfg="server.world">归野 · 生存大陆</span>，主城坐标 <code class="code-inline">0, 64, 0</code>。</p>
                         </div>
                     </div>

@@ -160,6 +160,7 @@ body {
 .main {
     margin-left: 280px;
     flex: 1;
+    min-width: 0;
     padding: 2.5rem 3rem 4rem 3rem;
     max-width: 1100px;
 }
@@ -1180,4 +1181,477 @@ body {
     .status-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ============================================================
+   服务器地图
+   ============================================================ */
+.map-notice {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    background: #eef6ff;
+    border: 1px solid #cfe4ff;
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.85rem;
+    color: #24405f;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+}
+
+.map-notice > i {
+    color: var(--accent-blue);
+    margin-top: 0.15rem;
+}
+
+.map-notice code {
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.7);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+}
+
+.map-notice.has-live {
+    background: #e9f8ee;
+    border-color: #b7e4c4;
+    border-left-color: var(--accent-green);
+    color: #1b4726;
+}
+
+.map-notice.has-live > i {
+    color: var(--accent-green);
+}
+
+/* ---------- 工具栏 ---------- */
+.map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.mg-group {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 0.2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.map-btn:hover {
+    background: #eef2f6;
+    color: var(--text-primary);
+}
+
+.map-btn.active {
+    background: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(45, 122, 255, 0.35);
+}
+
+.map-btn.active:hover {
+    background: #1f6ae0;
+    color: #fff;
+}
+
+.map-btn i {
+    font-size: 0.78rem;
+}
+
+.map-goto {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 0.2rem 0.2rem 0.2rem 0.6rem;
+    box-shadow: var(--shadow-sm);
+    margin-left: auto;
+}
+
+.map-goto label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.map-goto input {
+    width: 74px;
+    border: 1px solid var(--border-light);
+    border-radius: 5px;
+    padding: 0.3rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    background: #f8fafc;
+    outline: none;
+}
+
+.map-goto input:focus {
+    border-color: var(--accent-blue);
+    background: #fff;
+}
+
+/* ---------- 画布舞台 ---------- */
+.map-stage {
+    position: relative;
+    height: 540px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #f8fafc;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.9rem;
+}
+
+.map-stage canvas {
+    display: block;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.map-hud {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(30, 34, 41, 0.82);
+    color: #e6edf3;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+}
+
+.hud-sep {
+    opacity: 0.4;
+}
+
+.map-tip-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(30, 34, 41, 0.07);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    pointer-events: none;
+    max-width: calc(100% - 300px);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.map-poi-card {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 250px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.8rem;
+}
+
+.map-poi-card[hidden] {
+    display: none;
+}
+
+.poi-close {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.2rem;
+    border-radius: 4px;
+}
+
+.poi-close:hover {
+    background: #f0f2f4;
+    color: var(--text-primary);
+}
+
+.poi-card-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    padding-right: 1.2rem;
+}
+
+.poi-card-coord {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    margin: 0.15rem 0 0.35rem 0;
+}
+
+.poi-card-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.78rem;
+    margin-bottom: 0.5rem;
+}
+
+.btn-copy-wide {
+    width: 100%;
+    border: 1px solid var(--border-light);
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.75rem;
+    padding: 0.32rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-copy-wide:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    background: #fff;
+}
+
+.btn-copy-wide.done {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* ---------- 图例 ---------- */
+.map-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 1.4rem;
+    padding: 0 0.2rem;
+}
+
+.lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px rgba(30, 34, 41, 0.12);
+}
+
+.lg-dot.spawn { background: #2d7aff; }
+.lg-dot.town { background: #2da44e; }
+.lg-dot.rail { background: #d4a72c; }
+.lg-dot.metro { background: #8250df; }
+
+.lg-line {
+    width: 18px;
+    height: 0;
+    border-top: 3px solid #d4a72c;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* ---------- 信息栏 ---------- */
+.map-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.poi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.poi-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 0.42rem 0.6rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+}
+
+.poi-item:hover {
+    border-color: #cfe4ff;
+    background: #fff;
+    color: var(--text-primary);
+}
+
+.poi-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.poi-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.poi-xyz {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.poi-empty {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 0.4rem 0;
+}
+
+.map-help {
+    margin: 0 0 0 1.1rem;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.75;
+}
+
+.map-help li {
+    margin-bottom: 0.3rem;
+}
+
+.home-card code {
+    font-family: var(--font-mono);
+    background: #f0f2f4;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 1024px) {
+    .map-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .map-stage {
+        height: 420px;
+    }
+
+    .map-goto {
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+
+    .map-goto input {
+        width: 64px;
+    }
+
+    .map-poi-card {
+        width: 210px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .map-stage {
+        height: 340px;
+    }
+
+    .map-btn {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.74rem;
+    }
+
+    .map-tip-line {
+        font-size: 0.68rem;
+    }
+
+    .map-hud {
+        font-size: 0.65rem;
+    }
+}
+
+/* ---------- 首页地图卡片 ---------- */
+.card-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    flex-shrink: 0;
+}
+
+.map-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    background: var(--accent-blue);
+    color: #fff !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.34rem 0.9rem;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 4px rgba(45, 122, 255, 0.3);
+}
+
+.map-open-btn:hover {
+    background: #1f6ae0;
+    transform: translateY(-1px);
 }
