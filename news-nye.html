@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>归野跨年专列 · 2026-12-31 | 归野 Wiki</title>
+    <meta name="description" content="归野 · 生存服务器 2027 跨年专列公告：12 月 31 日 19:30 发车，沿线停靠 3～5 站，跨年流程、报名方式与元旦续场安排。" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" aria-label="切换导航">
+        <i class="fas fa-bars"></i>
+        <span style="font-size:0.8rem;font-weight:500;">菜单</span>
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cube"></i>
+            <span>归野 Wiki</span>
+            <small>v3.0</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-compass" style="margin-right:0.4rem;"></i> 导航</div>
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
+                <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
+                <a href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-link"></i> 快捷</div>
+                <a class="active" href="news-nye.html"><i class="fas fa-train"></i> 跨年专列</a>
+                <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
+                <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
+                <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
+            </div>
+        </nav>
+
+        <div style="padding:1rem 1.5rem;font-size:0.7rem;color:#8b949e;border-top:1px solid #2d333b;margin-top:auto;text-align:center;">
+            <i class="fas fa-code-branch"></i> 最后修订 · 2026
+        </div>
+    </aside>
+
+    <main class="main" id="top">
+
+        <header class="page-header">
+            <div class="crumb" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.45rem;">
+                <a href="index.html" class="link-icon"><i class="fas fa-home"></i> 首页</a>
+                <i class="fas fa-angle-right" style="margin:0 0.3rem;opacity:0.6;"></i> 公告
+            </div>
+            <h1><i class="fas fa-train"></i> 归野跨年专列</h1>
+            <div class="subtitle">
+                <i class="fas fa-calendar-alt"></i> 2026-12-31 19:30 发车
+                <span class="badge"><i class="fas fa-hourglass-half"></i> 报名中</span>
+                <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
+                    <i class="fas fa-bullhorn"></i> 公告 · 2026-12-11
+                </span>
+            </div>
+        </header>
+
+        <a href="index.html" class="np-back"><i class="fas fa-arrow-left"></i> 返回首页新闻</a>
+
+        <!-- 头图 + 关键信息 -->
+        <section class="news-hero">
+            <div class="nh-poster">
+                <img src="img/nye-2027-poster.png" alt="归野 2027 跨年专列宣传海报：夜色中的蒸汽列车与灯笼、烟花" />
+            </div>
+            <div>
+                <h2 style="font-size:1.3rem;font-weight:800;margin:0 0 0.5rem 0;line-height:1.5;">
+                    开服第 118 天，我们的第一个跨年
+                </h2>
+                <p style="font-size:0.92rem;line-height:1.85;color:var(--text-secondary);margin:0;">
+                    9 月 5 日开服，到 12 月 31 日正好是第 118 天，也是「归野第一年」的最后一天。
+                    当晚不出新地图、不搞大型 Boss，我们用已有线路上的一列车把它过掉：
+                    把线路串起来，开一列挂满灯笼的跨年专列，沿线停靠几个站，一站一站往下走。
+                </p>
+                <div class="nh-facts">
+                    <div class="fact">
+                        <div class="fact-label"><i class="fas fa-clock"></i> 发车时间</div>
+                        <div class="fact-value">12-31 19:30<small>集合 19:30 · 发车 19:45</small></div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label"><i class="fas fa-map-marker-alt"></i> 集合地点</div>
+                        <div class="fact-value">0, 64, 0<small>主城站台</small></div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label"><i class="fas fa-hourglass-half"></i> 报名截止</div>
+                        <div class="fact-value">12-20<small>群里回「参加」</small></div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label"><i class="fas fa-users"></i> 参与门槛</div>
+                        <div class="fact-value">1 人可开<small>2 人可跑，不取消</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 一、当晚流程 -->
+        <section class="np-section">
+            <h2 class="np-h2"><i class="fas fa-route"></i> 一、当晚流程</h2>
+            <ul class="tl">
+                <li class="hi">
+                    <span class="tl-time">19:30</span>
+                    <span class="tl-text"><b>主城站台（0, 64, 0）集合</b>，领取「跨年专列车票」（命名纸），清点人数</span>
+                </li>
+                <li class="hi">
+                    <span class="tl-time">19:45</span>
+                    <span class="tl-text"><b>跨年专列发车</b>，沿线停靠 3～5 站</span>
+                    <span class="tl-sub">每站约 5 分钟：站长讲 1 分钟这站怎么建的 → 放小烟花 → 合影</span>
+                </li>
+                <li>
+                    <span class="tl-time">20:30</span>
+                    <span class="tl-text"><b>终点站烟花大会</b>，分 3 波，全程不超过 100 发</span>
+                </li>
+                <li>
+                    <span class="tl-time">20:50</span>
+                    <span class="tl-text"><b>年度评比颁奖</b>：最佳城镇 / 最佳线路 / 最佳站台设计，现场投票</span>
+                </li>
+                <li>
+                    <span class="tl-time">21:15</span>
+                    <span class="tl-text"><b>礼物交换</b>：12 人随机配对、匿名送礼，现场拆封并读卡片</span>
+                </li>
+                <li>
+                    <span class="tl-time">21:35</span>
+                    <span class="tl-text"><b>全员大合影</b>，留作《归野年鉴 2026》封面</span>
+                </li>
+                <li>
+                    <span class="tl-time">21:45</span>
+                    <span class="tl-text"><b>结束，不熬夜</b></span>
+                </li>
+            </ul>
+            <p style="font-size:0.88rem;line-height:1.8;color:var(--text-secondary);margin:0.9rem 0 0 0;">
+                零点不安排倒计时——那个时段基本无人在线，不勉强熬夜。
+                跨年的仪式感挪到 <b style="color:var(--text-primary);">1 月 1 日 20:00 的「新年首班车」</b>，那天再来一趟。
+            </p>
+        </section>
+
+        <!-- 二、需要你做的两件事 -->
+        <section class="np-section">
+            <h2 class="np-h2"><i class="fas fa-tasks"></i> 二、需要你做的两件事</h2>
+            <div class="todo-grid">
+                <div class="todo-card">
+                    <span class="todo-no">1.</span>
+                    <strong>12 月 20 日前在群里回一句「参加」</strong>，同时报名礼物交换。
+                    <span class="todo-note">礼物价值控制在 1～2 组铁以内，匿名，年后揭晓送给谁。</span>
+                </div>
+                <div class="todo-card">
+                    <span class="todo-no">2.</span>
+                    <strong>想当站长的，说一声你想认领哪一站。</strong>
+                    <span class="todo-note">一站只讲 1 分钟，讲讲这站当初是怎么建的，谁来建的。</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 三、元旦续场 -->
+        <section class="np-section">
+            <h2 class="np-h2"><i class="fas fa-star"></i> 三、元旦续场（1/1 – 1/3）</h2>
+            <ul class="tl">
+                <li class="hi">
+                    <span class="tl-time">1/1 20:00</span>
+                    <span class="tl-text"><b>新年首班车</b>，车上挂 2026 合影做流动展板</span>
+                    <span class="tl-sub">服主做 3 分钟年度小结，同时《归野年鉴 2026》首发</span>
+                </li>
+                <li>
+                    <span class="tl-time">1/1 起</span>
+                    <span class="tl-text"><b>坐标地图寻宝开启</b>：12 道谜题，一人一份，无时限</span>
+                    <span class="tl-sub">题目只给条件不给坐标，用 <a href="map.html" class="link-icon">Wiki 地图</a> 的测距与 1024 / 512 覆盖圈来解。</span>
+                </li>
+                <li>
+                    <span class="tl-time">1/1–1/3</span>
+                    <span class="tl-text"><b>剩余礼物领取</b>、评比结果公示、寻宝箱子回收</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 四、规矩 -->
+        <section class="np-section">
+            <h2 class="np-h2"><i class="fas fa-exclamation-triangle"></i> 四、几条必须说明的规矩</h2>
+            <div class="np-warn">
+                <ul>
+                    <li><i class="fas fa-bomb"></i> 烟花单波不超过 <b>30 发</b>、全程不超过 <b>100 发</b>，与人群保持 15 格以上距离。</li>
+                    <li><i class="fas fa-server"></i> 活动区域<strong>不申请区块常加载</strong>，现有加载方式维持不变。</li>
+                    <li><i class="fas fa-box"></i> 奖品一律<strong>装箱发放</strong>，不丢在地上——掉落物会被定期清理且不另行通知。</li>
+                    <li><i class="fas fa-lock"></i> 全程 <strong>PVP 关闭</strong>，站台与列车上请勿破坏他人建筑与装饰。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 五、参与门槛 -->
+        <section class="np-section">
+            <h2 class="np-h2"><i class="fas fa-user-check"></i> 五、参与门槛</h2>
+            <div class="np-quote">
+                所有环节都按「<strong>1 人可开、2 人可跑</strong>」设计。
+                哪怕当晚只有两个人上线，专列照发，流程照走，<strong>不会临时取消</strong>。
+            </div>
+        </section>
+
+        <!-- 参与方式 -->
+        <section class="np-section" style="margin-bottom:1rem;">
+            <h2 class="np-h2"><i class="fas fa-plug"></i> 怎么进服</h2>
+            <div class="np-meta-box">
+                <div class="fact">
+                    <div class="fact-label"><i class="fas fa-server"></i> 主地址</div>
+                    <div class="fact-value" style="font-size:0.86rem;">zjt.rainplay.cn:19532</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label"><i class="fas fa-network-wired"></i> IP 直连</div>
+                    <div class="fact-value" style="font-size:0.86rem;">43.226.59.13:19532</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label"><i class="fas fa-cube"></i> 客户端</div>
+                    <div class="fact-value" style="font-size:0.86rem;">1.21.1 + NeoForge</div>
+                </div>
+            </div>
+            <p style="font-size:0.85rem;line-height:1.9;color:var(--text-muted);margin:0.8rem 0 0 0;">
+                <i class="fas fa-box-open"></i> 必备模组见 <a href="faq.html#faq-mod" class="link-icon">QQ 群文件 / FAQ 模组清单</a>
+                <span style="margin:0 0.5rem;opacity:0.5;">·</span>
+                <i class="fab fa-qq"></i> 报名与咨询：服主 QQ <b style="color:var(--text-primary);font-family:var(--font-mono);">3648142170</b>
+            </p>
+        </section>
+
+        <footer class="footer">
+            <span>
+                <i class="fas fa-cube"></i> 归野 · 生存服务器
+                <span style="margin:0 0.5rem;">·</span>
+                <i class="fab fa-qq"></i> 服主 QQ：3648142170
+            </span>
+            <span>
+                <i class="fas fa-code-branch"></i> 基于 OI-Wiki 风格构建
+                <span style="margin:0 0.4rem;">·</span>
+                <a href="#" id="backToTop"><i class="fas fa-arrow-up"></i> 回到顶部</a>
+            </span>
+        </footer>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
