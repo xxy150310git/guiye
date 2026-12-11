@@ -245,3 +245,28 @@
         });
     })();
 })();
+
+/* ============================================================
+   客户端下载入口：全部数值从 config.js 注入
+   ============================================================ */
+(function () {
+    var cfg = window.WIKI_CONFIG && window.WIKI_CONFIG.download;
+    if (!cfg) return;
+
+    function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el && value) el.textContent = value;
+    }
+
+    var zipBtn = document.getElementById('dlZipBtn');
+    if (zipBtn && cfg.zipUrl) zipBtn.href = cfg.zipUrl;
+
+    var mrBtn = document.getElementById('dlMrpackBtn');
+    if (mrBtn && cfg.mrpackUrl) mrBtn.href = cfg.mrpackUrl;
+
+    setText('dlMcVer', cfg.mcVersion);
+    setText('dlLoader', cfg.loader);
+    setText('dlModCount', cfg.modCount);
+    setText('dlZipSize', cfg.zipSize + ' · 解压即用');
+    setText('dlMrpackSize', cfg.mrpackSize + ' · 自动补齐');
+})();

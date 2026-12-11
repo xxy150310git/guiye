@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>客户端下载 · 归野 Wiki</title>
+    <meta name="description" content="归野服务器客户端模组包下载：Minecraft 1.21.1 / NeoForge，36 个模组，附完整安装教程与报错排查。" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" aria-label="切换导航">
+        <i class="fas fa-bars"></i>
+        <span style="font-size:0.8rem;font-weight:500;">菜单</span>
+    </button>
+
+    <!-- 遮罩 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== 侧边栏 ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cube"></i>
+            <span>归野 Wiki</span>
+            <small>v3.1</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-compass" style="margin-right:0.4rem;"></i> 导航</div>
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a class="active" href="boot.html"><i class="fas fa-download"></i> 客户端下载</a>
+                <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
+                <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
+                <a href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-link"></i> 快捷</div>
+                <a href="news-nye.html"><i class="fas fa-train"></i> 跨年专列</a>
+                <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
+                <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
+                <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
+            </div>
+        </nav>
+
+        <div style="padding:1rem 1.5rem;font-size:0.7rem;color:#8b949e;border-top:1px solid #2d333b;margin-top:auto;text-align:center;">
+            <i class="fas fa-code-branch"></i> 最后修订 · 2026
+        </div>
+    </aside>
+
+    <!-- ===== 主内容 ===== -->
+    <main class="main" id="top">
+
+        <div class="page active" id="page-boot">
+            <header class="page-header">
+                <h1><i class="fas fa-download"></i> 客户端下载</h1>
+                <div class="subtitle">
+                    <i class="fas fa-map-pin"></i> 归野 · 生存服务器
+                    <span class="badge"><i class="fas fa-check-circle"></i> v2.1</span>
+                    <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
+                        <i class="far fa-clock"></i> 2026-12-12
+                    </span>
+                </div>
+            </header>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="boModCount">36</div>
+                    <div class="stat-label"><i class="fas fa-puzzle-piece"></i> 模组总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="boMcVer">1.21.1</div>
+                    <div class="stat-label"><i class="fas fa-cubes"></i> 游戏版本</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size:1.05rem;" id="boLoader">NeoForge</div>
+                    <div class="stat-label"><i class="fas fa-wrench"></i> 加载器</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size:1.05rem;" id="boTotal">148 MB</div>
+                    <div class="stat-label"><i class="fas fa-hdd"></i> 模组总大小</div>
+                </div>
+            </div>
+
+            <!-- 下载卡 -->
+            <section class="boot-dl">
+                <a class="boot-dl-card primary" id="boZipBtn" href="#" target="_blank" rel="noopener">
+                    <div class="bdc-top">
+                        <i class="fas fa-file-archive"></i>
+                        <span class="bdc-tag">推荐</span>
+                    </div>
+                    <div class="bdc-name">完整模组包 .zip</div>
+                    <div class="bdc-desc">36 个模组一次到位，解压到 <code>.minecraft</code> 即可，不用等启动器联网下载。</div>
+                    <div class="bdc-meta"><span id="boZipSize">147 MB</span><span>GitHub Release</span></div>
+                </a>
+
+                <a class="boot-dl-card" id="boMrBtn" href="#" download>
+                    <div class="bdc-top">
+                        <i class="fas fa-magic"></i>
+                        <span class="bdc-tag plain">轻量</span>
+                    </div>
+                    <div class="bdc-name">启动器一键包 .mrpack</div>
+                    <div class="bdc-desc">HMCL / PCL / Prism 直接导入，其余模组启动器自动补齐，适合网速好的。</div>
+                    <div class="bdc-meta"><span id="boMrSize">27.6 MB</span><span>GitHub Release</span></div>
+                </a>
+            </section>
+
+            <p class="boot-hint">
+                <i class="fas fa-lightbulb"></i>
+                两份包内容一致，都是 v2.1。<strong>新手优先选左边</strong>；如果你用的启动器支持 mrpack 导入，右边更省事。
+            </p>
+
+            <!-- 安装教程 -->
+            <section class="content-section" style="margin-top:1.6rem;">
+                <h2 class="section-title"><i class="fas fa-screwdriver"></i> 安装教程</h2>
+
+                <div class="home-card" style="margin-bottom:1rem;">
+                    <div class="card-title"><i class="fas fa-1"></i> 方式一 · 解压覆盖（最稳）</div>
+                    <div class="card-body">
+                        <ol class="step-list">
+                            <li>
+                                <b>装好 NeoForge</b><br />
+                                启动器里新建一个实例，游戏版本选 <code>1.21.1</code>，加载器选 <code>NeoForge 21.1.251</code> 或更新版本。
+                            </li>
+                            <li>
+                                <b>找到游戏目录</b><br />
+                                官方启动器是 <code>%APPDATA%\.minecraft</code>；HMCL / PCL 在「实例设置 → 游戏目录」里能看到路径。
+                            </li>
+                            <li>
+                                <b>把 mods 文件夹放进去</b><br />
+                                解压下载的 zip，把里面的 <code>mods</code> 整个拖进游戏目录。如果已经有 mods 文件夹，就把 jar 合并进去。
+                            </li>
+                            <li>
+                                <b>启动游戏并进服</b><br />
+                                多人游戏 → 添加服务器 → 地址填 <code>zjt.rainplay.cn:19532</code>。首次进服会下载服务端资源包，耐心等进度条走完。
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="home-card">
+                    <div class="card-title"><i class="fas fa-2"></i> 方式二 · 启动器导入 mrpack</div>
+                    <div class="card-body">
+                        <ol class="step-list">
+                            <li>下载右侧的 <code>.mrpack</code> 文件，<b>不要解压</b>。</li>
+                            <li>HMCL：版本列表 → 安装新游戏 → 从本地整合包导入。<br />PCL：版本设置 → 导入整合包。<br />Prism Launcher：Add Instance → Import from zip。</li>
+                            <li>导入后启动器会自动下载 34 个社区模组；自制模组与 Kotlin 运行库已随包内置，无需额外操作。</li>
+                            <li>启动实例，进服地址同上。</li>
+                        </ol>
+                        <p style="margin-top:0.8rem;font-size:0.85rem;color:var(--text-muted);">
+                            <i class="fas fa-info-circle"></i>
+                            导入过程需要联网拉取模组，网络不稳时建议直接用方式一。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模组清单 -->
+            <section class="content-section" style="margin-top:1.6rem;">
+                <h2 class="section-title"><i class="fas fa-list-ul"></i> 模组清单</h2>
+                <div class="home-card">
+                    <div class="card-title">
+                        <i class="fas fa-box-open"></i> 共 <span id="moCount">36</span> 个
+                        <span style="margin-left:auto;">
+                            <input type="search" id="modSearch" class="mod-search" placeholder="搜索模组名…" />
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mod-table-wrap">
+                            <table class="mod-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:62%;">模组</th>
+                                        <th style="width:18%;">大小</th>
+                                        <th style="width:20%;">来源</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modTbody">
+                                    <tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1.5rem;">清单加载中…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="margin-top:0.8rem;font-size:0.8rem;color:var(--text-muted);">
+                            <i class="fas fa-info-circle"></i>
+                            清单由 <code>download/manifest.json</code> 自动生成，随版本更新。标「自制」的是服主为本服写的模组，社区仓库下载不到。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 报错排查 -->
+            <section class="content-section" style="margin-top:1.6rem;">
+                <h2 class="section-title"><i class="fas fa-first-aid"></i> 进不去？对照这张表</h2>
+                <div class="home-card">
+                    <div class="card-body">
+                        <div class="mod-table-wrap">
+                            <table class="mod-table err-table">
+                                <thead>
+                                    <tr><th style="width:32%;">症状</th><th style="width:26%;">原因</th><th>怎么处理</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>启动器报 <code>Missing or unsupported mods</code></td>
+                                        <td>模组没装齐</td>
+                                        <td>不要单独下模组，直接用整包；确认 <code>mods</code> 里是 36 个 jar</td>
+                                    </tr>
+                                    <tr>
+                                        <td>进服被踢，提示 <code>Incompatible mod set</code></td>
+                                        <td>多了或少了模组，版本对不上</td>
+                                        <td>清空 <code>mods</code>，重新放入整包内容，别自己加光影模组以外的插件</td>
+                                    </tr>
+                                    <tr>
+                                        <td>提示 <code>Outdated client</code> / <code>Outdated server</code></td>
+                                        <td>游戏版本不是 1.21.1</td>
+                                        <td>实例必须选 1.21.1，别用 1.20.x 或 1.21.4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>启动时报 Kotlin 相关错误</td>
+                                        <td>缺 <code>kotlinforforge</code></td>
+                                        <td>整包里已含，若手动删过请从包里补回来</td>
+                                    </tr>
+                                    <tr>
+                                        <td>卡在 <code>Connecting to the server…</code> 后断开</td>
+                                        <td>NeoForge 版本太低</td>
+                                        <td>加载器至少 21.1.251，启动器里更新一次</td>
+                                    </tr>
+                                    <tr>
+                                        <td>地形缺失、区块透明或有雾墙</td>
+                                        <td>Distant Horizons / Sodium 没装好</td>
+                                        <td>确认 <code>DistantHorizons</code> 与 <code>sodium</code> 都在，别替换成 Fabric 版</td>
+                                    </tr>
+                                    <tr>
+                                        <td>启动后直接闪退、日志报内存不足</td>
+                                        <td>分配内存太小</td>
+                                        <td>启动器里把最大内存调到 4096 MB 以上（Distant Horizons 吃内存）</td>
+                                    </tr>
+                                    <tr>
+                                        <td>解压后文件名是乱码</td>
+                                        <td>解压软件编码问题</td>
+                                        <td>用 Bandizip 或 7-Zip 解压，不要用系统自带的老版本解压</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 底部信息 -->
+            <section class="content-section" style="margin-top:1.6rem;">
+                <div class="boot-foot">
+                    <div>
+                        <div class="bf-title"><i class="fas fa-server"></i> 服务器地址</div>
+                        <div class="bf-addr">
+                            <code>zjt.rainplay.cn:19532</code>
+                            <button class="btn-copy" type="button" data-copy="zjt.rainplay.cn:19532" title="复制地址">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="bf-addr">
+                            <code>43.226.59.13:19532</code>
+                            <button class="btn-copy" type="button" data-copy="43.226.59.13:19532" title="复制 IP">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bf-title"><i class="fab fa-qq"></i> 还是搞不定？</div>
+                        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8;">
+                            玩家群 <b>1031857340</b>，群里同步存了一份整包，也有热心玩家在线救火。<br />
+                            紧急情况直接找服主 <b>xxy150310</b>（QQ 3648142170）。
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <span>
+                <i class="fas fa-cube"></i> 归野 · 生存服务器
+                <span style="margin:0 0.5rem;">·</span>
+                <i class="fab fa-qq"></i> 服主 QQ：3648142170
+            </span>
+            <span>
+                <i class="fas fa-code-branch"></i> 基于 OI-Wiki 风格构建
+                <span style="margin:0 0.4rem;">·</span>
+                <a href="#" id="backToTop"><i class="fas fa-arrow-up"></i> 回到顶部</a>
+            </span>
+        </footer>
+
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- JavaScript -->
+    <!-- ============================================================ -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        /* 下载入口 + 模组清单 */
+        (function () {
+            var cfg = window.WIKI_CONFIG && window.WIKI_CONFIG.download;
+            if (!cfg) return;
+
+            function $(id) { return document.getElementById(id); }
+            function setText(id, v) { var e = $(id); if (e && v != null) e.textContent = v; }
+
+            var zip = $('boZipBtn'); if (zip && cfg.zipUrl) zip.href = cfg.zipUrl;
+            var mr = $('boMrBtn'); if (mr && cfg.mrpackUrl) mr.href = cfg.mrpackUrl;
+            setText('boMcVer', cfg.mcVersion);
+            setText('boLoader', cfg.loader);
+            setText('boModCount', cfg.modCount);
+            setText('boZipSize', cfg.zipSize);
+            setText('boMrSize', cfg.mrpackSize);
+            setText('moCount', cfg.modCount);
+
+            function sizeText(bytes) {
+                if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+                return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+            }
+
+            /* 从文件名里拆出中文别名：【机械动力】create-1.21.1-6.0.10.jar */
+            function parseName(file) {
+                var base = file.replace(/\.jar$/i, '');
+                var m = base.match(/^【(.+?)】(.+)$/);
+                if (m) return { alias: m[1].trim(), raw: m[2].trim() };
+                return { alias: '', raw: base };
+            }
+
+            var MODS = [];
+
+            function render(keyword) {
+                var kw = (keyword || '').trim().toLowerCase();
+                var rows = MODS.filter(function (m) {
+                    if (!kw) return true;
+                    return (m.alias + m.raw + m.file).toLowerCase().indexOf(kw) >= 0;
+                });
+                var tbody = $('modTbody');
+                if (!rows.length) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1.5rem;">没找到匹配的模组</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = rows.map(function (m) {
+                    var nameCell = m.alias
+                        ? '<div class="mt-alias">' + m.alias + '</div><div class="mt-raw">' + m.raw + '</div>'
+                        : '<div class="mt-raw" style="font-weight:600;color:var(--text-primary);">' + m.raw + '</div>';
+                    var tag = m.source === 'self'
+                        ? '<span class="mt-tag self">自制</span>'
+                        : (m.source === 'bundle'
+                            ? '<span class="mt-tag bundle">随包</span>'
+                            : '<span class="mt-tag">社区</span>');
+                    return '<tr>' +
+                        '<td>' + nameCell + '</td>' +
+                        '<td class="mt-size">' + sizeText(m.size) + '</td>' +
+                        '<td>' + tag + '</td>' +
+                        '</tr>';
+                }).join('');
+            }
+
+            /* 有中文别名的（玩家熟悉的模组）排前面，组内按体积降序 */
+            function sortMods(list) {
+                return list.sort(function (a, b) {
+                    var ra = a.alias ? 0 : 1, rb = b.alias ? 0 : 1;
+                    if (ra !== rb) return ra - rb;
+                    return b.size - a.size;
+                });
+            }
+
+            fetch(cfg.manifestUrl)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    MODS = sortMods((data.mods || []).map(function (m) {
+                        var p = parseName(m.name);
+                        return {
+                            file: m.name, alias: p.alias, raw: p.raw,
+                            size: m.size, source: m.source || (m.custom ? 'self' : 'modrinth')
+                        };
+                    }));
+                    setText('boTotal', sizeText(data.total || 0));
+                    setText('boModCount', data.count || MODS.length);
+                    setText('moCount', data.count || MODS.length);
+                    render('');
+                })
+                .catch(function () {
+                    $('modTbody').innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1.5rem;">清单加载失败，可直接查看整包内的 <code>安装说明.txt</code></td></tr>';
+                });
+
+            var search = $('modSearch');
+            if (search) {
+                search.addEventListener('input', function () { render(this.value); });
+            }
+        })();
+    </script>
+</body>
+</html>

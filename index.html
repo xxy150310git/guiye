@@ -22,13 +22,14 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>归野 Wiki</span>
-            <small>v3.0</small>
+            <small>v3.1</small>
         </div>
 
         <nav class="sidebar-nav">
             <div class="nav-section">
                 <div class="nav-section-title"><i class="fas fa-compass" style="margin-right:0.4rem;"></i> 导航</div>
                 <a class="active" href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="boot.html"><i class="fas fa-download"></i> 客户端下载</a>
                 <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
                 <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
                 <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
@@ -121,6 +122,44 @@
                             <i class="fas fa-copy"></i>
                         </button>
                     </div>
+                </div>
+            </section>
+
+            <!-- 客户端下载入口 -->
+            <section class="dl-panel" id="downloadPanel">
+                <div class="dl-head">
+                    <div class="dl-icon"><i class="fas fa-download"></i></div>
+                    <div>
+                        <div class="dl-title">客户端下载</div>
+                        <p class="dl-desc">
+                            Minecraft <b id="dlMcVer">1.21.1</b> · <b id="dlLoader">NeoForge 21.1.251</b> ·
+                            共 <b id="dlModCount">36</b> 个模组（含服主自制模组）<br />
+                            没装模组进不去服务器，第一次来请先下这个。
+                        </p>
+                    </div>
+                </div>
+                <div class="dl-actions">
+                    <a class="dl-btn primary" id="dlZipBtn" href="#" target="_blank" rel="noopener">
+                        <i class="fas fa-file-archive"></i>
+                        <span>
+                            <span class="dl-btn-main">完整模组包 .zip</span>
+                            <span class="dl-btn-sub" id="dlZipSize">147 MB · 解压即用</span>
+                        </span>
+                    </a>
+                    <a class="dl-btn" id="dlMrpackBtn" href="#" download>
+                        <i class="fas fa-magic"></i>
+                        <span>
+                            <span class="dl-btn-main">启动器一键包 .mrpack</span>
+                            <span class="dl-btn-sub" id="dlMrpackSize">27.6 MB · 自动补齐</span>
+                        </span>
+                    </a>
+                    <a class="dl-btn" href="boot.html">
+                        <i class="fas fa-book-open"></i>
+                        <span>
+                            <span class="dl-btn-main">安装教程</span>
+                            <span class="dl-btn-sub">不会装点这里</span>
+                        </span>
+                    </a>
                 </div>
             </section>
 
@@ -381,10 +420,19 @@
                             </div>
                             <div class="contact-row">
                                 <div>
-                                    <span class="contact-role">必备模组</span>
-                                    <span class="contact-val">QQ 群文件</span>
+                                    <span class="contact-role">玩家群</span>
+                                    <span class="contact-val">1031857340</span>
                                 </div>
-                                <a href="faq.html#faq-mod" class="link-icon" style="font-size:0.78rem;">说明</a>
+                                <button class="btn-copy" type="button" data-copy="1031857340" title="复制群号">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="contact-row">
+                                <div>
+                                    <span class="contact-role">必备模组</span>
+                                    <span class="contact-val">站内客户端下载</span>
+                                </div>
+                                <a href="boot.html" class="link-icon" style="font-size:0.78rem;">下载</a>
                             </div>
                             <div class="contact-row">
                                 <div>

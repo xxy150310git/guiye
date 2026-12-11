@@ -33,8 +33,26 @@ window.WIKI_CONFIG = {
         ownerName: 'xxy150310',
         ownerQQ: '3648142170',
         adminName: 'YuanHollow',
-        qqGroup: '',               // 有群号就填这里，首页会自动显示
-        groupNote: '必备模组请在服务器 QQ 群文件内下载'
+        qqGroup: '1031857340',     // 玩家群
+        groupNote: '客户端模组包已上站，群里也会同步一份'
+    },
+
+    /* ---------- 客户端下载 ---------- */
+    /* 改版本号与链接即可全站同步；具体模组清单在 download/manifest.json */
+    download: {
+        version: '2.1',
+        mcVersion: '1.21.1',
+        loader: 'NeoForge 21.1.251',
+        modCount: 36,
+        totalSize: '148 MB',
+        // 完整包（超 100MB，托管在 GitHub Release）
+        zipUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.1/guiye-client-pack-v2.1.zip',
+        zipSize: '147 MB',
+        zipSha1: '',
+        // 启动器一键导入包（同一 Release 附件）
+        mrpackUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.1/guiye-pack-v2.1.mrpack',
+        mrpackSize: '27.6 MB',
+        manifestUrl: 'download/manifest.json'
     },
 
     /* ---------- 外部平台 ---------- */
