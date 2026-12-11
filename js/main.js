@@ -136,10 +136,25 @@
             if (map.url) {
                 link.href = map.url;
                 link.style.display = '';
-                if (placeholder) placeholder.style.display = 'none';
-                if (frame) {
-                    frame.src = map.url;
-                    frame.style.display = 'block';
+
+                /* https 页面内嵌 http 地图会被浏览器当作混合内容拦截 */
+                var embeddable = !(location.protocol === 'https:' && map.url.indexOf('http://') === 0);
+
+                if (embeddable) {
+                    if (placeholder) placeholder.style.display = 'none';
+                    if (frame) {
+                        frame.src = map.url;
+                        frame.style.display = 'block';
+                    }
+                } else if (placeholder) {
+                    placeholder.innerHTML =
+                        '<i class="fas fa-satellite-dish"></i>' +
+                        '<div>实时地图已接入</div>' +
+                        '<div style="font-size:0.78rem;margin-top:0.2rem;">该地址为 http，浏览器不允许内嵌</div>' +
+                        '<span style="display:flex;gap:0.4rem;margin-top:0.55rem;flex-wrap:wrap;justify-content:center;">' +
+                        '<a href="' + map.url + '" target="_blank" rel="noopener" class="map-open-btn"><i class="fas fa-external-link-alt"></i> 新窗口打开</a>' +
+                        '<a href="map.html" class="map-open-btn" style="background:#f0f2f4;color:#1e2229!important;box-shadow:none;"><i class="fas fa-map"></i> 交互地图</a>' +
+                        '</span>';
                 }
             } else {
                 link.style.display = 'none';

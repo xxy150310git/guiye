@@ -1,4 +1,8 @@
 /* ===== 全局重置 & 基础 ===== */
+[hidden] {
+    display: none !important;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -1654,4 +1658,60 @@ body {
 .map-open-btn:hover {
     background: #1f6ae0;
     transform: translateY(-1px);
+}
+
+/* ---------- 实时渲染地图 ---------- */
+.map-live-wrap {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.9rem;
+}
+
+.live-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0.8rem;
+    border-bottom: 1px solid var(--border-light);
+    background: #f8fafc;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+}
+
+.live-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.live-title i {
+    color: var(--accent-green);
+}
+
+.live-head .link-icon {
+    margin-left: auto;
+}
+
+.live-head .map-btn {
+    border: 1px solid var(--border-light);
+    background: #fff;
+}
+
+#liveFrame {
+    display: block;
+    width: 100%;
+    height: 640px;
+    border: 0;
+    background: #0f1419;
+}
+
+@media (max-width: 900px) {
+    #liveFrame {
+        height: 460px;
+    }
 }

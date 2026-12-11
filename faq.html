@@ -205,6 +205,34 @@
                     </div>
 
                     <div class="accordion-item">
+                        <div class="accordion-header" data-target="faq-map-live">
+                            <span class="accordion-icon"><i class="fas fa-satellite-dish"></i></span>
+                            <span class="accordion-title">怎么接入实时渲染地图（服主向）</span>
+                            <span class="accordion-badge">进阶</span>
+                            <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-body" id="faq-map-live">
+                            <p>交互地图不依赖插件，但想看<strong>真实地形与建筑渲染</strong>（BlueMap 那种 3D 视图），需要服务端装插件并额外开一个网页端口。整个流程就 5 步：</p>
+                            <ol style="margin:0.5rem 0 0.5rem 1.3rem;line-height:1.9;">
+                                <li><strong>下载</strong> BlueMap 的 <strong>NeoForge 版</strong>（选支持 1.21.1 的版本），放进服务器的 <code class="code-inline">mods/</code> 文件夹。</li>
+                                <li><strong>重启服务器</strong>，BlueMap 会自动生成配置目录 <code class="code-inline">config/bluemap/</code>。</li>
+                                <li>编辑 <code class="code-inline">core.conf</code>，把 <code class="code-inline">accept-download</code> 改成 <code class="code-inline">true</code>（同意它从 Mojang 下载材质，否则不渲染）。</li>
+                                <li>编辑 <code class="code-inline">webserver.conf</code>，把 <code class="code-inline">port</code> 改成雨云面板分配给你的<strong>空闲端口</strong>；同时在雨云控制台把这个端口<strong>开放 / 映射</strong>出来。</li>
+                                <li>控制台执行 <code class="code-inline">/bluemap reload</code>，用 <code class="code-inline">/bluemap</code> 看进度；渲染完浏览器访问 <code class="code-inline">http://服务器地址:端口/</code> 确认能打开。</li>
+                            </ol>
+                            <p>确认能访问后，把地址填进 <code class="code-inline">js/config.js</code> 的 <code class="code-inline">map.url</code>，首页与地图页就会自动出现实时地图入口，地图页还支持内嵌全屏浏览。</p>
+                            <p><strong>两个坑提前说：</strong></p>
+                            <ul>
+                                <li>本站是 <strong>https</strong>，如果 BlueMap 给的是 <strong>http</strong> 地址，浏览器会以「混合内容」为由拒绝内嵌，只能新窗口打开（站点已自动降级，不会白屏）。想内嵌就得给地图配一层 https 反代。</li>
+                                <li>首次渲染整张世界地图可能跑<strong>几小时</strong>，期间服务器 CPU 会偏高，建议先让它慢慢跑，别中途重启。</li>
+                            </ul>
+                            <div class="info-note">
+                                <i class="fas fa-lightbulb"></i> 如果只想「查坐标、量距离、看覆盖范围」，现有的<a href="map.html" class="link-icon">交互地图</a>已经完全够用，不必折腾插件。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
                         <div class="accordion-header" data-target="faq-host">
                             <span class="accordion-icon"><i class="fas fa-cloud"></i></span>
                             <span class="accordion-title">服务器跑在什么平台上？</span>

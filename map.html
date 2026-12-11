@@ -94,6 +94,12 @@
                     <button class="map-btn" type="button" id="clearMarks" title="清除测距与覆盖圈"><i class="fas fa-eraser"></i><span>清除</span></button>
                 </div>
 
+                <div class="mg-group" id="liveGroup" hidden>
+                    <button class="map-btn" type="button" id="btnLive" title="切换到实时渲染地图">
+                        <i class="fas fa-satellite-dish"></i><span>实时地图</span>
+                    </button>
+                </div>
+
                 <form class="map-goto" id="gotoForm" autocomplete="off">
                     <label for="gotoX">X</label>
                     <input id="gotoX" type="number" step="1" value="0" inputmode="numeric" />
@@ -122,6 +128,20 @@
                     <div class="poi-card-desc" id="poiDesc"></div>
                     <button class="btn-copy-wide" type="button" id="poiCopy"><i class="fas fa-copy"></i> 复制坐标</button>
                 </div>
+            </div>
+
+            <!-- 实时渲染地图（配置 map.url 且可嵌入时显示） -->
+            <div class="map-live-wrap" id="liveWrap" hidden>
+                <div class="live-head">
+                    <span class="live-title"><i class="fas fa-satellite-dish"></i> 实时渲染地图</span>
+                    <a href="#" id="liveOpen" target="_blank" rel="noopener" class="link-icon" style="font-size:0.8rem;">
+                        新窗口打开 <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="map-btn" type="button" id="btnBackSchematic">
+                        <i class="fas fa-arrow-left"></i><span>返回示意地图</span>
+                    </button>
+                </div>
+                <iframe id="liveFrame" title="服务器实时渲染地图"></iframe>
             </div>
 
             <!-- 图例 -->
@@ -169,6 +189,7 @@
                     <p>本页不依赖服务器插件，纯前端按坐标绘制，所以<strong>任何时候都能打开</strong>。如果你希望看到真实地形渲染（建筑、地形、玩家位置），需要在服务器端安装 <strong>BlueMap</strong> 或 <strong>squaremap</strong>，开放网页端口后把地址填进 <code>js/config.js</code> 的 <code>map.url</code>，本页与首页都会自动切换为实时地图。</p>
                     <div class="info-note">
                         <i class="fas fa-server"></i> 当前检测：<code>zjt.rainplay.cn</code> 的 8100 / 8123 / 8080 等常见地图端口<strong>均未开放</strong>，因此暂无可嵌入的实时渲染。
+                        <a href="faq.html#faq-map-live" class="link-icon">查看接入步骤</a>
                     </div>
                 </div>
             </div>

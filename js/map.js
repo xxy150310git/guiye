@@ -858,12 +858,65 @@
     (function liveMap() {
         var cfg = window.WIKI_CONFIG || {};
         var url = cfg.map && cfg.map.url;
-        var slot = document.getElementById('liveMapSlot');
-        var notice = document.getElementById('mapNotice');
-        if (!url || !slot) return;
+        if (!url) return;
 
-        slot.innerHTML = '实时渲染地图已配置，可 <a href="' + url + '" target="_blank" rel="noopener" class="link-icon">打开实时地图 <i class="fas fa-external-link-alt"></i></a>';
+        var notice = document.getElementById('mapNotice');
+        var slot = document.getElementById('liveMapSlot');
+        var group = document.getElementById('liveGroup');
+        var btnLive = document.getElementById('btnLive');
+        var wrap = document.getElementById('liveWrap');
+        var frame = document.getElementById('liveFrame');
+        var openLink = document.getElementById('liveOpen');
+        var btnBack = document.getElementById('btnBackSchematic');
+        var toolbar = document.querySelector('.map-toolbar');
+        var legend = document.querySelector('.map-legend-row');
+
+        /* https 页面里嵌 http 地图，会被浏览器当作混合内容拦截 */
+        var mixed = location.protocol === 'https:' && url.indexOf('http://') === 0;
+        var embeddable = !mixed;
+
+        if (openLink) openLink.href = url;
         if (notice) notice.classList.add('has-live');
+
+        if (slot) {
+            if (mixed) {
+                slot.innerHTML = '实时地图地址是 http，而本页是 https，浏览器会拦截内嵌，请 <a href="' +
+                    url + '" target="_blank" rel="noopener" class="link-icon">新窗口打开</a>。';
+            } else {
+                slot.innerHTML = '实时渲染地图已接入，可点工具栏「实时地图」内嵌浏览，或 <a href="' +
+                    url + '" target="_blank" rel="noopener" class="link-icon">新窗口打开</a>。';
+            }
+        }
+
+        if (group) group.hidden = !embeddable;
+
+        function showLive() {
+            if (!embeddable) {
+                window.open(url, '_blank', 'noopener');
+                return;
+            }
+            if (frame && !frame.getAttribute('src')) frame.src = url;
+            if (wrap) wrap.hidden = false;
+            if (stage) stage.hidden = true;
+            if (toolbar) toolbar.hidden = true;
+            if (legend) legend.hidden = true;
+        }
+
+        function showSchematic() {
+            if (wrap) wrap.hidden = true;
+            if (stage) {
+                stage.hidden = false;
+                resize();
+            }
+            if (toolbar) toolbar.hidden = false;
+            if (legend) legend.hidden = false;
+        }
+
+        if (btnLive) btnLive.addEventListener('click', showLive);
+        if (btnBack) btnBack.addEventListener('click', showSchematic);
+
+        /* map.html?live=1 可直接进入实时模式 */
+        if (/[?&]live=1/.test(location.search) && embeddable) showLive();
     })();
 
     /* ============================================================
