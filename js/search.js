@@ -71,6 +71,7 @@
             if (e.target.closest('[data-close]')) close();
             var row = e.target.closest('.sm-item');
             if (row) {
+                e.preventDefault();     /* 统一走 go()，避免原生 hash 滚动和我们的定位打架 */
                 var idx = parseInt(row.getAttribute('data-idx'), 10);
                 if (!isNaN(idx)) go(results[idx]);
             }
@@ -147,19 +148,69 @@
         return n;
     }
 
+    /* ---------------- 同义词 ----------------
+       玩家嘴里的词和页面用词常常对不上，搜「火车」要能命中「专列」 */
+    var SYN = {
+        '火车': ['专列', '列车', '铁路', '动车'],
+        '列车': ['专列', '铁路', '火车'],
+        '动车': ['专列', '列车'],
+        '活动': ['专列', '评比', '烟花', '报名'],
+        '报名': ['报名中', '申请', '参加'],
+        '整合包': ['客户端', '模组包', 'mrpack', 'zip'],
+        '模组包': ['客户端', '整合包', 'mrpack'],
+        '客户端': ['整合包', '模组包', '下载'],
+        'mod': ['模组'],
+        '模组': ['mod', 'jar'],
+        '闪退': ['崩溃', '内存不足', '报错', '启动'],
+        '崩溃': ['闪退', '内存不足', '报错'],
+        '进不去': ['连接失败', '报错', '排查', '连不上'],
+        '连不上': ['进不去', '连接失败', '排查'],
+        '卡': ['卡服', '延迟', '卡顿'],
+        '卡顿': ['卡服', '延迟', '性能'],
+        '红石': ['红石电路', '自动化'],
+        '封号': ['封禁', '永久封禁', '处罚'],
+        'ban': ['封禁', '处罚'],
+        'op': ['管理员', '权限'],
+        '坐标': ['位置', '地点', '坐标点', 'poi'],
+        '地图': ['坐标', '覆盖', '范围'],
+        '群': ['玩家群', 'qq', '群号'],
+        '地址': ['服务器地址', 'ip', '端口', '连接'],
+        'ip': ['地址', '直连'],
+        '版本': ['1.21.1', 'neoforge', '加载器'],
+        '铁路': ['线路', '列车', '车站', '专列'],
+        '地铁': ['线路', '车站', '地下'],
+        '复制': ['复制机', '刷物品', 'dupe'],
+        '申请': ['报备', '审批', '登记']
+    };
+
+    function variants(w) {
+        var list = SYN[w];
+        return list ? [w].concat(list) : [w];
+    }
+
+    function scoreWord(it, w) {
+        var hit = 0;
+        if (it.lt.indexOf(w) !== -1) {
+            hit += 100;
+            if (it.lt.indexOf(w) === 0) hit += 60;
+        }
+        if (it.lg.indexOf(w) !== -1) hit += 25;
+        if (it.lx.indexOf(w) !== -1) hit += 20;
+        if (!hit) return -1;
+        return hit + Math.min(12, occurrences(it.lx, w) * 3);
+    }
+
     function score(it, words) {
         var total = 0;
         for (var i = 0; i < words.length; i++) {
-            var w = words[i];
-            var hit = 0;
-            if (it.lt.indexOf(w) !== -1) {
-                hit += 100;
-                if (it.lt.indexOf(w) === 0) hit += 60;
+            var vs = variants(words[i]);
+            var best = -1;
+            for (var j = 0; j < vs.length; j++) {
+                var s = scoreWord(it, vs[j]);
+                if (s > best) best = s;
             }
-            if (it.lg.indexOf(w) !== -1) hit += 25;
-            if (it.lx.indexOf(w) !== -1) hit += 20;
-            if (!hit) return -1;            // 有一个词没命中就整体排除
-            total += hit + Math.min(12, occurrences(it.lx, w) * 3);
+            if (best < 0) return -1;   // 有一个词（及同义词）全都没命中就排除
+            total += best;
         }
         // 标题短、整体更聚焦的略微靠前
         return total - Math.min(20, it.t.length / 5);
@@ -182,6 +233,16 @@
         }
 
         var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+
+        /* 高亮用：原始词 + 命中的同义词，让用户看得出为什么这条相关 */
+        var hi = [];
+        for (var h = 0; h < words.length; h++) {
+            var vs = variants(words[h]);
+            for (var v = 0; v < vs.length; v++) {
+                if (hi.indexOf(vs[v]) === -1) hi.push(vs[v]);
+            }
+        }
+
         var scored = [];
         for (var i = 0; i < items.length; i++) {
             var s = score(items[i], words);
@@ -194,7 +255,7 @@
             ? '找到 ' + scored.length + ' 条结果' + (scored.length > 30 ? '，显示前 30 条' : '')
             : '没有匹配的内容，试试更短的关键词';
 
-        paint(words);
+        paint(hi);
     }
 
     function esc(s) {
