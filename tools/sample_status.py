@@ -29,7 +29,7 @@ DEFAULT_HOST = 'zjt.rainplay.cn'
 DEFAULT_PORT = 19532
 DEFAULT_SLOTS = 7
 KEEP_DAYS = 30
-MIN_GAP = 12 * 60          # 距上次采样不足 12 分钟就跳过，防重复触发刷点
+MIN_GAP = 5 * 60           # 距上次采样不足 5 分钟就跳过，防补跑/重复触发刷出密集点
 
 
 def http_json(url, timeout=20):
