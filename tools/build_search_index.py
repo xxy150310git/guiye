@@ -143,6 +143,16 @@ MANUAL = {
     "news-nye.html": [
         ("跨年专列公告", None, "12 月 31 日 19:30 主城集合，19:45 专列发车，20:30 烟花大会，20:50 年度评比，21:15 礼物交换，21:35 全员合影"),
     ],
+    "train-no.html": [
+        ("铁路车次号命名规则", None, "车次号 = 1 个车型字母 + 3 位数字，共 4 个字符，例如 R102；首位数字管等级与管辖范围，末位数字管运行方向"),
+        ("车次号怎么拼出来", "tn-structure", "第 1 位是车型字母，第 2 位为首位数字（等级与管辖），第 3 位是流水号，第 4 位为末位数字（运行方向）"),
+        ("列车车次号字母", "tn-types", "R 高铁 High-speed Rail、M 动车 Multiple Unit Train、F 快速列车 Fast Train、D 直达特快列车 Direct Express、E 临时旅客列车 Extra"),
+        ("首位数字：标杆车 / 管内 / 跨局", "tn-first", "0、1 开头为标杆车，默认跨局，停站数 3 站以内（不含起始站、含终点站）；2、3、4、5 开头为管内列车，不得运行出铁路局；6、7、8、9 开头为跨局列车"),
+        ("末位数字：运行方向奇偶", "tn-dir", "奇数表示从主城方向往外运行，偶数表示往主城方向运营"),
+        ("车次号自查工具", "tn-check", "输入 R102 这类车次号，本地解析车型、等级与管辖、运行方向，并检查字母是否合规、数字是否 3 位"),
+        ("车次号命名示例", "tn-examples", "R001 高铁标杆、R102 高铁标杆回城、M215 动车管内、F682 快速跨局、D130 直达特快标杆、E357 临时旅客管内"),
+        ("别和现实国铁记混", "tn-compare", "本服 D 是直达特快（国铁 D 为动车），M 是动车，R 是高铁（国铁为 G），F 是快速（国铁为 K），E 是临客（国铁为 L）"),
+    ],
 }
 
 # 页面 → 结果里显示的短分类名
@@ -152,6 +162,7 @@ PAGE_GROUP = {
     "players.html": "玩家名单",
     "map.html": "地图",
     "news-nye.html": "公告",
+    "train-no.html": "车次号",
 }
 
 def parse_manual(page):
@@ -176,6 +187,7 @@ def main():
     items += parse_manual("players.html")
     items += parse_manual("map.html")
     items += parse_manual("news-nye.html")
+    items += parse_manual("train-no.html")
 
     # 去重：同页同锚点同标题只留一条
     seen, uniq = set(), []

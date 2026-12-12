@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>铁路车次号命名规则 · 归野 Wiki</title>
+    <meta name="description" content="归野服务器铁路车次号命名规则：R/M/F/D/E 五种车型字母、3 位数字、首位分标杆管内跨局、末位分运行方向，附车次号在线自查。" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%232d7aff"/><path d="M16 6.5l8.5 4.9v9.2L16 25.5 7.5 20.6v-9.2z" fill="%23ffffff" opacity="0.94"/><path d="M16 6.5l8.5 4.9L16 16.3 7.5 11.4z" fill="%2366ccff"/></svg>' />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+        /* 主题要在首屏之前落地，否则深色用户会先看到一帧白 */
+        try {
+            if (localStorage.getItem('guiye-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
+
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" aria-label="切换导航">
+        <i class="fas fa-bars"></i>
+        <span style="font-size:0.8rem;font-weight:500;">菜单</span>
+    </button>
+
+    <!-- 遮罩 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== 侧边栏 ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-cube"></i>
+            <span>归野 Wiki</span>
+            <small>v3.3</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-compass" style="margin-right:0.4rem;"></i> 导航</div>
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="boot.html"><i class="fas fa-download"></i> 客户端下载</a>
+                <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
+                <a class="active" href="train-no.html"><i class="fas fa-hashtag"></i> 车次号规则</a>
+                <a href="players.html"><i class="fas fa-users"></i> 玩家名单</a>
+                <a href="map.html"><i class="fas fa-map"></i> 服务器地图</a>
+                <a href="faq.html"><i class="fas fa-question-circle"></i> 常见问题</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title"><i class="fas fa-link"></i> 快捷</div>
+                <a href="news-nye.html"><i class="fas fa-train"></i> 跨年专列</a>
+                <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
+                <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
+                <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
+            </div>
+        </nav>
+
+        <div style="padding:1rem 1.5rem;font-size:0.7rem;color:#8b949e;border-top:1px solid #2d333b;margin-top:auto;text-align:center;">
+            <i class="fas fa-code-branch"></i> 最后修订 · 2026
+        </div>
+    </aside>
+
+    <!-- ===== 主内容 ===== -->
+    <main class="main" id="top">
+
+        <div class="page active" id="page-train-no">
+            <header class="page-header">
+                <h1><i class="fas fa-hashtag"></i> 铁路车次号命名规则</h1>
+                <div class="subtitle">
+                    <i class="fas fa-map-pin"></i> <span data-cfg="server.world">归野 · 生存大陆</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> 服内标准</span>
+                    <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
+                        <i class="far fa-clock"></i> 2026-12-12
+                    </span>
+                </div>
+            </header>
+
+            <!-- 总览 -->
+            <div class="map-notice">
+                <i class="fas fa-train"></i>
+                <div>
+                    <strong>一句话记法</strong>：车型字母 + 3 位数字，共 4 个字符，例如 <code>R102</code>。
+                    首位数字管「跑多远」，末位数字管「往哪开」，中间一位是流水号。
+                </div>
+            </div>
+
+            <!-- ===== 车次号构成 ===== -->
+            <section class="content-section" id="tn-structure">
+                <div class="section-title"><i class="fas fa-layer-group"></i> 车次号怎么拼出来</div>
+
+                <div class="tn-board">
+                    <div class="tn-slot letter">
+                        <span class="tn-ch">R</span>
+                        <span class="tn-cap">第 1 位 · 车型</span>
+                        <span class="tn-val">高铁<br />High-speed Rail</span>
+                    </div>
+                    <div class="tn-slot first">
+                        <span class="tn-ch">1</span>
+                        <span class="tn-cap">第 2 位 · 首位数字</span>
+                        <span class="tn-val">标杆车<br />默认跨局</span>
+                    </div>
+                    <div class="tn-slot mid">
+                        <span class="tn-ch">0</span>
+                        <span class="tn-cap">第 3 位 · 流水号</span>
+                        <span class="tn-val">按发车顺序<br />自行编排</span>
+                    </div>
+                    <div class="tn-slot last">
+                        <span class="tn-ch">2</span>
+                        <span class="tn-cap">第 4 位 · 末位数字</span>
+                        <span class="tn-val">偶数<br />往主城方向</span>
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-circle-info"></i> 字母决定「什么车」，首位数字决定「等级与管辖范围」，末位数字决定「运行方向」，中间一位留作流水号。
+                    规则只对首位与末位作了规定，除这两项外不要自行赋予含义。
+                </div>
+            </section>
+
+            <!-- ===== 一、字母 ===== -->
+            <section class="content-section" id="tn-types">
+                <div class="section-title"><i class="fas fa-font"></i> 一、列车车次号字母</div>
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+                    车次号第一位固定为<strong>车型字母</strong>，仅下列 5 种取值：
+                </p>
+
+                <div class="tn-type-grid">
+                    <div class="tn-type">
+                        <div class="tn-badge">R</div>
+                        <div>
+                            <div class="tn-name">高铁</div>
+                            <div class="tn-en">High-speed Rail</div>
+                        </div>
+                    </div>
+                    <div class="tn-type">
+                        <div class="tn-badge">M</div>
+                        <div>
+                            <div class="tn-name">动车</div>
+                            <div class="tn-en">Multiple Unit Train</div>
+                        </div>
+                    </div>
+                    <div class="tn-type">
+                        <div class="tn-badge">F</div>
+                        <div>
+                            <div class="tn-name">快速列车</div>
+                            <div class="tn-en">Fast Train</div>
+                        </div>
+                    </div>
+                    <div class="tn-type">
+                        <div class="tn-badge">D</div>
+                        <div>
+                            <div class="tn-name">直达特快列车</div>
+                            <div class="tn-en">Direct Express Passenger Train</div>
+                        </div>
+                    </div>
+                    <div class="tn-type">
+                        <div class="tn-badge">E</div>
+                        <div>
+                            <div class="tn-name">临时旅客列车</div>
+                            <div class="tn-en">Extra Passenger Train</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-circle-info"></i> 车型按实际编组填写。临时加开的活动列车、跨年专列等，使用 <strong>E</strong> 开头。
+                </div>
+            </section>
+
+            <!-- ===== 二、数字 ===== -->
+            <section class="content-section" id="tn-first">
+                <div class="section-title"><i class="fas fa-list-ol"></i> 二、列车车次号数字</div>
+
+                <div class="map-notice" style="background:var(--tint-amber-soft);border-color:var(--border-strong);border-left-color:var(--accent-orange);color:var(--tint-amber-text);">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>硬性要求：数字部分一定使用 3 位。</strong>
+                        只有 2 位时前面补 <code>0</code>，例如第 8 号车写作 <code>R008</code>，不能写成 <code>R8</code>。
+                    </div>
+                </div>
+
+                <div class="section-title" style="font-size:1rem;margin:1.3rem 0 0.7rem;">
+                    <i class="fas fa-arrow-right-to-bracket"></i> 首位数字命名
+                </div>
+
+                <div class="tn-first-grid">
+                    <div class="tn-first flagship">
+                        <div>
+                            <span class="tn-digits">0 / 1</span>
+                            <span class="tn-kind">标杆车</span>
+                        </div>
+                        <p>
+                            默认<strong>跨局</strong>运行；停站数在 <strong>3 站以内</strong>（不含起始站、含终点站）。
+                            这是最高等级的编制，只有真正的大站快车才用。
+                        </p>
+                    </div>
+
+                    <div class="tn-first local">
+                        <div>
+                            <span class="tn-digits">2 / 3 / 4 / 5</span>
+                            <span class="tn-kind">管内列车</span>
+                        </div>
+                        <p>
+                            仅在<strong>单一铁路局</strong>范围内运行，<strong>不得运行出本局</strong>。
+                            适合局内通勤、支线与短途摆渡。
+                        </p>
+                    </div>
+
+                    <div class="tn-first cross">
+                        <div>
+                            <span class="tn-digits">6 / 7 / 8 / 9</span>
+                            <span class="tn-kind">跨局列车</span>
+                        </div>
+                        <p>
+                            允许<strong>驶出本铁路局</strong>，是与外局联通的常规车次。
+                            停站可以超过 3 站。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section-title" style="font-size:1rem;margin:1.5rem 0 0.7rem;">
+                    <i class="fas fa-arrows-left-right"></i> 末位数字命名
+                </div>
+
+                <div class="tn-dir" id="tn-dir">
+                    <div class="tn-dir-card out">
+                        <div class="tn-dir-icon"><i class="fas fa-arrow-up-long"></i></div>
+                        <div>
+                            <div class="tn-dir-k">奇数 · 1 3 5 7 9</div>
+                            <div class="tn-dir-v">从主城方向<em>往外</em>运行</div>
+                        </div>
+                    </div>
+                    <div class="tn-dir-card in">
+                        <div class="tn-dir-icon"><i class="fas fa-arrow-down-long"></i></div>
+                        <div>
+                            <div class="tn-dir-k">偶数 · 0 2 4 6 8</div>
+                            <div class="tn-dir-v">往<em>主城</em>方向运营</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-circle-info"></i> 判读顺序建议：先看字母确定车型 → 再看首位数字确定等级与管辖（先判 0 / 1 是否达标杆）→ 最后看末位数字确定方向。
+                </div>
+            </section>
+
+            <!-- ===== 自查 ===== -->
+            <section class="content-section" id="tn-check">
+                <div class="section-title"><i class="fas fa-circle-check"></i> 车次号自查</div>
+
+                <div class="tn-check">
+                    <div class="tn-check-row">
+                        <input class="tn-input" id="tnInput" type="text" maxlength="6" placeholder="R102"
+                               autocomplete="off" spellcheck="false" aria-label="输入车次号" />
+                        <button class="tn-btn" type="button" id="tnGo"><i class="fas fa-magnifying-glass"></i> 解析</button>
+                        <button class="tn-btn ghost" type="button" id="tnRandom"><i class="fas fa-shuffle"></i> 随机一个</button>
+                    </div>
+
+                    <div class="tn-out" id="tnOut">
+                        <div class="tn-line"><span class="k">等待输入</span><span class="v">输入 4 位车次号，立刻拆开给你看</span></div>
+                    </div>
+
+                    <div class="tn-chips" id="tnChips"></div>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-shield-halved"></i> 解析全部在本地浏览器完成，不会上传任何内容。
+                </div>
+            </section>
+
+            <!-- ===== 示例 ===== -->
+            <section class="content-section" id="tn-examples">
+                <div class="section-title"><i class="fas fa-table-list"></i> 命名示例</div>
+
+                <div class="mod-table-wrap" style="max-height:none;">
+                    <table class="mod-table tn-ex">
+                        <thead>
+                            <tr>
+                                <th>车次</th>
+                                <th>车型</th>
+                                <th>等级 / 管辖</th>
+                                <th>方向</th>
+                                <th>编法说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>R001</td>
+                                <td>高铁</td>
+                                <td>标杆车 · 跨局 · 停站 ≤3</td>
+                                <td>奇数 · 往外</td>
+                                <td>1 开头即标杆，末位 1 为奇数，出城主城方向发车</td>
+                            </tr>
+                            <tr>
+                                <td>R102</td>
+                                <td>高铁</td>
+                                <td>标杆车 · 跨局</td>
+                                <td>偶数 · 回主城</td>
+                                <td>0 / 1 开头的标杆车，回程用偶数收尾</td>
+                            </tr>
+                            <tr>
+                                <td>M215</td>
+                                <td>动车</td>
+                                <td>管内 · 单一铁路局</td>
+                                <td>奇数 · 往外</td>
+                                <td>2 开头属管内，不能跑出本局</td>
+                            </tr>
+                            <tr>
+                                <td>F682</td>
+                                <td>快速列车</td>
+                                <td>跨局</td>
+                                <td>偶数 · 回主城</td>
+                                <td>6 开头跨局，允许驶出本局，停站不限 3 站</td>
+                            </tr>
+                            <tr>
+                                <td>D130</td>
+                                <td>直达特快</td>
+                                <td>标杆车 · 跨局</td>
+                                <td>偶数 · 回主城</td>
+                                <td>0 开头标杆，末位 0 归偶数，往主城方向</td>
+                            </tr>
+                            <tr>
+                                <td>E357</td>
+                                <td>临时旅客</td>
+                                <td>管内</td>
+                                <td>奇数 · 往外</td>
+                                <td>临客同样受首位、末位规则约束，不另开一套编号</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-circle-info"></i> 以上仅为说明命名法的<strong>示例编号</strong>，不代表服务器实际运行图；流水号部分各局可自行编排。
+                </div>
+            </section>
+
+            <!-- ===== 易混提醒 ===== -->
+            <section class="content-section" id="tn-compare">
+                <div class="section-title"><i class="fas fa-triangle-exclamation"></i> 别和现实国铁记混</div>
+
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+                    本服字母是<strong>服内自定义</strong>，与国铁车次字母并非一一对应，最容易认错的是 <code>D</code> 和 <code>F</code>：
+                </p>
+
+                <div class="mod-table-wrap" style="max-height:none;">
+                    <table class="mod-table">
+                        <thead>
+                            <tr>
+                                <th>字母</th>
+                                <th>归野（本服）</th>
+                                <th>现实国铁</th>
+                                <th>提醒</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>D</b></td>
+                                <td>直达特快列车</td>
+                                <td>动车组</td>
+                                <td>本服 D 不是动车；动车请用 <b>M</b></td>
+                            </tr>
+                            <tr>
+                                <td><b>M</b></td>
+                                <td>动车</td>
+                                <td>—</td>
+                                <td>本服动车是 M，不是国铁的 D</td>
+                            </tr>
+                            <tr>
+                                <td><b>R</b></td>
+                                <td>高铁</td>
+                                <td>—（国铁高铁为 G）</td>
+                                <td>本服高铁一律 R 开头</td>
+                            </tr>
+                            <tr>
+                                <td><b>F</b></td>
+                                <td>快速列车</td>
+                                <td>—（国铁快速为 K）</td>
+                                <td>本服不用 K，快速写 F</td>
+                            </tr>
+                            <tr>
+                                <td><b>E</b></td>
+                                <td>临时旅客列车</td>
+                                <td>—（国铁临客为 L）</td>
+                                <td>活动加开车次用 E</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-note">
+                    <i class="fas fa-link"></i> 相关规则：<a href="rules.html#acc-rail" class="link-icon">铁路篇（建设与线路命名）</a>
+                    <span style="margin:0 0.4rem;">·</span>
+                    <a href="rules.html#acc-metro" class="link-icon">地铁篇</a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <span>
+                <i class="fas fa-cube"></i> 归野 · 生存服务器
+                <span style="margin:0 0.5rem;">·</span>
+                <i class="fab fa-qq"></i> 服主 QQ：3648142170
+            </span>
+            <span>
+                <i class="fas fa-code-branch"></i> 基于 OI-Wiki 风格构建
+                <span style="margin:0 0.4rem;">·</span>
+                <a href="#" id="backToTop"><i class="fas fa-arrow-up"></i> 回到顶部</a>
+            </span>
+        </footer>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/train-no.js"></script>
+</body>
+</html>
