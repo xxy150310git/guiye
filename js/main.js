@@ -175,20 +175,35 @@
     });
 
     /* ===== 锚点直达：自动展开对应折叠面板 ===== */
-    function openHashTarget() {
+    /* 站点全局设了 scroll-behavior:smooth，直接用 scrollIntoView 会被它接管，
+       跨页跳转需要"立即到位"，所以这里临时关掉平滑再滚一次。 */
+    function scrollToElement(el, smooth) {
+        if (smooth) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        /* 直接赋值 scrollTop 是 instant 行为，不会触发全局平滑滚动 */
+        var scroller = document.scrollingElement || document.documentElement;
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 16;
+        scroller.scrollTop = Math.max(0, y);
+    }
+
+    function openHashTarget(smooth) {
         var hash = window.location.hash.replace('#', '');
         if (!hash) return;
         var el = document.getElementById(hash);
         if (!el) return;
         var item = el.closest('.accordion-item');
         if (item) item.classList.add('open');
+
+        /* 等展开后的布局稳定再定位，避免滚到折叠前的旧位置 */
         setTimeout(function () {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
+            scrollToElement(el, smooth);
+        }, smooth ? 80 : 140);
     }
 
-    window.addEventListener('load', openHashTarget);
-    window.addEventListener('hashchange', openHashTarget);
+    window.addEventListener('load', function () { openHashTarget(false); });
+    window.addEventListener('hashchange', function () { openHashTarget(true); });
 
     /* ===== 代码折叠与复制 ===== */
     (function () {
