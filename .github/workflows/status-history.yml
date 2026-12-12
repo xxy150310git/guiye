@@ -1,0 +1,60 @@
+name: 在线人数采样
+
+# 每小时采一次在线人数，追加进 data/status-history.json 并提交。
+# 首页「在线趋势」直接读这个文件（同源，无 CORS，国内也能打开）。
+# 采样点按小时粒度，30 天滚动保留 —— 一天一个 commit，不刷屏。
+
+on:
+  schedule:
+    - cron: '7 * * * *'      # UTC 每小时第 7 分钟，避开整点高峰
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-history
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 采样并写入数据文件
+        run: python tools/sample_status.py
+
+      - name: 提交数据
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet -- data/status-history.json; then
+            echo "数据无变化，跳过提交"
+            exit 0
+          fi
+
+          git add data/status-history.json
+          git commit -m "chore(data): 在线人数采样 $(date -u +%FT%TZ)"
+
+          # 手动触发与定时任务撞车时，rebase 后重试
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "已推送"
+              exit 0
+            fi
+            echo "第 $i 次推送失败，拉取后重试"
+            git pull --rebase origin main
+          done
+
+          echo "连续推送失败" >&2
+          exit 1

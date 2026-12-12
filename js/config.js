@@ -17,7 +17,9 @@ window.WIKI_CONFIG = {
     status: {
         refreshSeconds: 60,        // 自动刷新间隔（秒）
         timeoutMs: 8000,           // 单次请求超时（毫秒）
-        slots: 7                   // 服务器人数上限（接口返回上限时以接口为准）
+        slots: 7,                  // 服务器人数上限（接口返回上限时以接口为准）
+        // 在线趋势数据：tools/sample_status.py 每小时追加，GitHub Actions 自动提交
+        historyUrl: 'data/status-history.json'
     },
 
     /* ---------- 实时地图（可选） ---------- */

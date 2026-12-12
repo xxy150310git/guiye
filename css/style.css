@@ -3668,3 +3668,215 @@ html[data-theme="dark"] .map-tip-line {
     .tn-input { width: 100%; }
     .tn-check-row .tn-btn { flex: 1 1 auto; }
 }
+
+/* ============================================================
+   在线趋势（首页 · js/history.js）
+   ============================================================ */
+.trend-panel {
+    margin-top: 1.2rem;
+    padding: 1.1rem 1.15rem 0.85rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.trend-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.trend-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.trend-title i {
+    color: var(--accent-blue);
+    font-size: 0.95rem;
+}
+
+.trend-tabs {
+    display: flex;
+    gap: 0.15rem;
+    margin-left: auto;
+    padding: 0.15rem;
+    background: var(--bg-subtle);
+    border-radius: 8px;
+}
+
+.trend-tab {
+    padding: 0.22rem 0.62rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.trend-tab:hover {
+    color: var(--text-primary);
+}
+
+.trend-tab.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+}
+
+.trend-meta {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    min-height: 1.2em;
+}
+
+.trend-stage {
+    position: relative;
+    height: 220px;
+    margin-top: 0.35rem;
+}
+
+.trend-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.trend-grid line {
+    stroke: var(--border-light);
+    stroke-width: 1;
+}
+
+.trend-grid .trend-base {
+    stroke: var(--border-strong);
+}
+
+.trend-axis text {
+    fill: var(--text-muted);
+    font-size: 10px;
+    font-family: var(--font-mono);
+}
+
+.trend-area {
+    fill: url(#trendFillGrad);
+}
+
+.trend-stop-top { stop-color: var(--accent-blue); stop-opacity: 0.30; }
+.trend-stop-bottom { stop-color: var(--accent-blue); stop-opacity: 0; }
+
+.trend-line {
+    fill: none;
+    stroke: var(--accent-blue);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.trend-dot {
+    fill: var(--bg-card);
+    stroke: var(--accent-blue);
+    stroke-width: 2;
+}
+
+.trend-ref {
+    stroke: var(--accent-blue);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: 0.55;
+}
+
+.trend-hover-dot {
+    fill: var(--accent-blue);
+    stroke: var(--bg-card);
+    stroke-width: 2;
+}
+
+.trend-tip {
+    position: absolute;
+    z-index: 3;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+}
+
+.trend-tip b {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent-blue);
+}
+
+.trend-tip .tt-time {
+    color: var(--text-muted);
+    margin-left: 0.35rem;
+}
+
+.trend-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.trend-empty i {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1.3rem;
+    opacity: 0.6;
+}
+
+.trend-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.4rem;
+    padding-top: 0.55rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border-light);
+}
+
+.trend-peak b {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+    .trend-stage { height: 170px; }
+
+    .trend-tabs {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+    }
+
+    .trend-tab {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
