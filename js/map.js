@@ -62,6 +62,43 @@
         poi: '#6a7a8a'
     };
 
+    /* 画布颜色跟着主题走：深色下换成暗底亮字，不然整块白板太刺眼 */
+    var PAL_LIGHT = {
+        bg: '#f8fafc',
+        gridMinor: '#eceff3',
+        gridMajor: '#dde2e8',
+        tick: '#93a1ae',
+        labelBg: 'rgba(255,255,255,0.94)',
+        labelBorder: 'rgba(30,34,41,0.08)',
+        labelText: '#1e2229',
+        labelSoft: '#3d444d',
+        ink: '#1e2229',
+        halo: '#ffffff',
+        muted: '#6a7a8a'
+    };
+
+    var PAL_DARK = {
+        bg: '#171b21',
+        gridMinor: '#242b34',
+        gridMajor: '#2f3843',
+        tick: '#7f8c9a',
+        labelBg: 'rgba(27,32,39,0.94)',
+        labelBorder: 'rgba(255,255,255,0.14)',
+        labelText: '#e6edf3',
+        labelSoft: '#b9c2cc',
+        ink: '#e6edf3',
+        halo: '#171b21',
+        muted: '#93a1ae'
+    };
+
+    function isDark() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function PAL() {
+        return isDark() ? PAL_DARK : PAL_LIGHT;
+    }
+
     var FONT = '-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     var TAU = Math.PI * 2;
 
@@ -144,14 +181,14 @@
         var bx = x - padX;
         var by = y - size - 2;
 
-        ctx.fillStyle = opts.bg || 'rgba(255,255,255,0.94)';
+        ctx.fillStyle = opts.bg || PAL().labelBg;
         roundRect(bx, by, w + padX * 2, h, 4);
         ctx.fill();
-        ctx.strokeStyle = opts.border || 'rgba(30,34,41,0.08)';
+        ctx.strokeStyle = opts.border || PAL().labelBorder;
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.fillStyle = opts.color || '#1e2229';
+        ctx.fillStyle = opts.color || PAL().labelText;
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(text, x, y);
         return { w: w + padX * 2, h: h };
@@ -179,7 +216,7 @@
         /* 次网格 */
         var minor = step / 2;
         if (minor * view.scale >= 30) {
-            ctx.strokeStyle = '#eceff3';
+            ctx.strokeStyle = PAL().gridMinor;
             ctx.lineWidth = 1;
             ctx.beginPath();
             for (gx = Math.ceil(left / minor) * minor; gx <= right; gx += minor) {
@@ -196,7 +233,7 @@
         }
 
         /* 主网格 */
-        ctx.strokeStyle = '#dde2e8';
+        ctx.strokeStyle = PAL().gridMajor;
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (gx = Math.ceil(left / step) * step; gx <= right; gx += step) {
@@ -225,7 +262,7 @@
 
         /* 刻度标签 */
         ctx.font = '500 10px ' + FONT;
-        ctx.fillStyle = '#93a1ae';
+        ctx.fillStyle = PAL().tick;
         ctx.textBaseline = 'alphabetic';
         var xLabels = 0;
         for (gx = Math.ceil(left / step) * step; gx <= right; gx += step) {
@@ -255,7 +292,7 @@
                 if (i === 0) ctx.moveTo(s[0], s[1]);
                 else ctx.lineTo(s[0], s[1]);
             });
-            ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+            ctx.strokeStyle = hexA(PAL().halo, 0.9);
             ctx.lineWidth = 7;
             ctx.lineJoin = 'round';
             ctx.lineCap = 'round';
@@ -306,10 +343,10 @@
         /* 中心点 */
         ctx.beginPath();
         ctx.arc(c[0], c[1], 5, 0, TAU);
-        ctx.fillStyle = '#1e2229';
+        ctx.fillStyle = PAL().ink;
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = '#fff';
+        ctx.strokeStyle = PAL().halo;
         ctx.stroke();
 
         ctx.beginPath();
@@ -317,12 +354,12 @@
         ctx.lineTo(c[0] + 12, c[1]);
         ctx.moveTo(c[0], c[1] - 12);
         ctx.lineTo(c[0], c[1] + 12);
-        ctx.strokeStyle = hexA('#1e2229', 0.35);
+        ctx.strokeStyle = hexA(PAL().ink, 0.35);
         ctx.lineWidth = 1;
         ctx.stroke();
 
         drawLabel(c[0] + 10, c[1] - 14, '中心 ' + Math.round(ring.center[0]) + ', ' + Math.round(ring.center[1]), {
-            size: 10, weight: 600, color: '#3d444d'
+            size: 10, weight: 600, color: PAL().labelSoft
         });
     }
 
@@ -338,7 +375,7 @@
             ctx.fillStyle = pair[1];
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = '#fff';
+            ctx.strokeStyle = PAL().halo;
             ctx.stroke();
         });
 
@@ -366,7 +403,7 @@
         var boxW = Math.max(w1, w2) + 16;
         var boxH = 38;
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = PAL().labelBg;
         roundRect(mid[0] - boxW / 2, mid[1] - boxH / 2, boxW, boxH, 6);
         ctx.fill();
         ctx.strokeStyle = 'rgba(207,34,46,0.35)';
@@ -379,7 +416,7 @@
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(t1, mid[0], mid[1] - 2);
         ctx.font = '500 10px ' + FONT;
-        ctx.fillStyle = '#6a7a8a';
+        ctx.fillStyle = PAL().muted;
         ctx.fillText(t2, mid[0], mid[1] + 12);
         ctx.textAlign = 'left';
     }
@@ -401,11 +438,11 @@
             ctx.fillStyle = c;
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = '#ffffff';
+            ctx.strokeStyle = PAL().halo;
             ctx.stroke();
 
             drawLabel(s[0] + 11, s[1] + 4, p.name, {
-                size: 11, weight: 600, color: '#1e2229'
+                size: 11, weight: 600, color: PAL().labelText
             });
         });
 
@@ -435,10 +472,10 @@
         var x0 = W - px - 18;
         var y0 = H - 22;
 
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillStyle = PAL().labelBg;
         roundRect(x0 - 8, y0 - 20, px + 16, 32, 5);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(30,34,41,0.08)';
+        ctx.strokeStyle = PAL().labelBorder;
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -467,7 +504,7 @@
     function draw() {
         if (!W || !H) return;
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = PAL().bg;
         ctx.fillRect(0, 0, W, H);
 
         drawGrid();
@@ -931,6 +968,9 @@
     canvas.style.cursor = 'grab';
     renderPoiList();
     resize();
+
+    /* 主题切换时重画面布 */
+    window.addEventListener('guiye:theme', function () { draw(); });
     setTip('按住拖动可平移，滚轮缩放');
 
 })();

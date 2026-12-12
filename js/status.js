@@ -12,10 +12,11 @@
     var HOST = SRV.host || 'zjt.rainplay.cn';
     var PORT = SRV.port || 19532;
     var REFRESH = (OPT.refreshSeconds || 60) * 1000;
+    var SLOTS = OPT.slots || 7;          // 接口没给上限时的兜底席位数
     var TIMEOUT = OPT.timeoutMs || 8000;
 
+    /* 首页有状态面板，玩家名单页只需要座位图 —— 两者都可能缺，各自判空 */
     var panel = document.getElementById('statusPanel');
-    if (!panel) return;
 
     function el(id) { return document.getElementById(id); }
 
@@ -31,7 +32,9 @@
         versionSub: el('stVersionSub'),
         status: el('stStatus'),
         statusSub: el('stStatusSub'),
-        onlineList: el('onlineList'),
+        seatGrid: el('seatGrid'),
+        liveMeta: el('lpMeta'),
+        liveNote: el('lpNote'),
         refresh: el('stRefresh')
     };
 
@@ -40,7 +43,7 @@
 
     /* ---------- 工具 ---------- */
     function setState(state) {
-        panel.dataset.state = state;
+        if (panel) panel.dataset.state = state;
     }
 
     function setVal(node, text, cls) {
@@ -133,7 +136,7 @@
             setSub(els.statusSub, '可能正在维护或重启');
             setVal(els.version, d.version || SRV.version || '—');
             setSub(els.versionSub, d.version ? '服务器当前版本' : '以上次记录为准');
-            renderPlayers([]);
+            renderSeats({ online: false, current: 0, max: SLOTS, players: [] });
             return;
         }
 
@@ -153,20 +156,94 @@
         setVal(els.status, '在线', 'is-online');
         setSub(els.statusSub, '自动刷新 · ' + Math.round(REFRESH / 1000) + ' 秒');
 
-        renderPlayers(d.players);
+        renderSeats(d);
     }
 
-    function renderPlayers(list) {
-        if (!els.onlineList) return;
-        if (!list || !list.length) {
-            els.onlineList.innerHTML = '';
+    /* ============================================================
+       在线玩家座位图
+       服务器上限只有 7 人，所以直接把每个位子画出来：
+       有人就填头像，没人就是空位，比一串名字更直观。
+       ============================================================ */
+    /* minotar 直接吃正版 ID，比 mc-heads 稳（后者在国内会被 Cloudflare 拦） */
+    function headUrl(name) {
+        return 'https://minotar.net/helm/' + encodeURIComponent(name) + '/64.png';
+    }
+
+    function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function seatFace(name, anon) {
+        /* 头像是外站资源，挂了就退回首字母，不留白框 */
+        var initial = anon ? '?' : (name ? name.charAt(0).toUpperCase() : '?');
+        var src = anon || !name ? headUrl('MHF_Steve') : headUrl(name);
+        return '<span class="seat-face" data-initial="' + esc(initial) + '">' +
+            '<img src="' + src + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
+            'onerror="this.remove()">' +
+            '</span>';
+    }
+
+    function seatHtml(name, anon) {
+        var label = anon ? '在线' : name;
+        return '<div class="seat' + (anon ? ' is-anon' : '') + '">' +
+            seatFace(name, anon) +
+            '<span class="seat-name" title="' + esc(label) + '">' + esc(label) + '</span>' +
+            '</div>';
+    }
+
+    function emptySeatHtml() {
+        return '<div class="seat is-empty">' +
+            '<span class="seat-face"><i class="fas fa-plus"></i></span>' +
+            '<span class="seat-name">空位</span>' +
+            '</div>';
+    }
+
+    function renderSeats(d) {
+        var grid = els.seatGrid;
+        var cur = d.online ? (d.current || 0) : 0;
+        var max = d.max || SLOTS;
+        var names = (d.players || []).slice(0, max);
+        var anonCount = Math.max(0, cur - names.length);   // 有人在但名单没公开
+
+        /* 席位数很大的服不逐个画，避免撑爆布局 */
+        if (max > 16) {
+            if (grid) {
+                grid.className = 'seat-grid is-summary';
+                grid.innerHTML = '<div class="seat-summary"><b>' + cur + '</b> / ' + max + ' 人在线</div>';
+            }
+            setSub(els.liveMeta, cur + ' / ' + max);
+            setSub(els.liveNote, '');
             return;
         }
-        var html = '<span class="addr-label">在线玩家：</span>';
-        list.forEach(function (name) {
-            html += '<span class="chip">' + name.replace(/[<>&]/g, '') + '</span>';
-        });
-        els.onlineList.innerHTML = html;
+
+        if (grid) {
+            var html = '';
+            for (var i = 0; i < max; i++) {
+                if (i < names.length) html += seatHtml(names[i], false);
+                else if (i < names.length + anonCount) html += seatHtml('', true);
+                else html += emptySeatHtml();
+            }
+            grid.className = 'seat-grid';
+            grid.innerHTML = html;
+        }
+
+        if (!d.online) {
+            setSub(els.liveMeta, '服务器离线');
+            setSub(els.liveNote, '座位图会在服务器恢复后自动刷新');
+            return;
+        }
+
+        setSub(els.liveMeta, cur + ' / ' + max + ' 在线 · 剩 ' + Math.max(0, max - cur) + ' 席');
+
+        if (cur === 0) {
+            setSub(els.liveNote, '现在没人，进服就是你的世界');
+        } else if (anonCount > 0) {
+            setSub(els.liveNote, '服务器没有公开在线名单，只显示人数');
+        } else {
+            setSub(els.liveNote, '');
+        }
     }
 
     function renderError() {
@@ -181,7 +258,7 @@
         setSub(els.versionSub, '以上次记录为准');
         setVal(els.status, '未知', 'is-muted');
         setSub(els.statusSub, '请稍后刷新');
-        renderPlayers([]);
+        renderSeats({ online: false, current: 0, max: SLOTS, players: [] });
     }
 
     /* ---------- 加载 ---------- */

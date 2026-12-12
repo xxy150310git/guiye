@@ -6,7 +6,17 @@
     <title>归野 · 服务器 Wiki</title>
     <meta name="description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、规则与玩家名录。" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%232d7aff"/><path d="M16 6.5l8.5 4.9v9.2L16 25.5 7.5 20.6v-9.2z" fill="%23ffffff" opacity="0.94"/><path d="M16 6.5l8.5 4.9L16 16.3 7.5 11.4z" fill="%2366ccff"/></svg>' />
     <link rel="stylesheet" href="css/style.css" />
+    <script>
+        /* 主题要在首屏之前落地，否则深色用户会先看到一帧白 */
+        try {
+            if (localStorage.getItem('guiye-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
+
 </head>
 <body>
     <button class="menu-toggle" id="menuToggle" aria-label="切换导航">
@@ -22,7 +32,7 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>归野 Wiki</span>
-            <small>v3.1</small>
+            <small>v3.2</small>
         </div>
 
         <nav class="sidebar-nav">
@@ -105,7 +115,15 @@
                     </div>
                 </div>
 
-                <div class="online-list" id="onlineList"></div>
+                <!-- 实时在线玩家：一个服务器就 7 个位子，直接画座位 -->
+                <div class="live-players" id="livePlayers">
+                    <div class="lp-head">
+                        <span class="lp-title"><i class="fas fa-users"></i> 谁在线上</span>
+                        <span class="lp-meta" id="lpMeta">正在查询…</span>
+                    </div>
+                    <div class="seat-grid" id="seatGrid"></div>
+                    <div class="lp-note" id="lpNote">每 60 秒自动刷新</div>
+                </div>
 
                 <div class="status-addr">
                     <div class="addr-item">
@@ -486,6 +504,7 @@
     <!-- JavaScript -->
     <!-- ============================================================ -->
     <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
     <script src="js/main.js"></script>
     <script src="js/search.js"></script>
     <script src="js/status.js"></script>
