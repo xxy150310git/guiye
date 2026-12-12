@@ -32,10 +32,16 @@
         return (d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + fmtClock(sec);
     }
 
-    function fmtAxis(sec, key) {
+    function fmtAxis(sec, key, spanSec) {
         var d = new Date(sec * 1000);
-        if (key === '24h') return pad2(d.getHours()) + ':00';
-        return (d.getMonth() + 1) + '/' + d.getDate();
+        if (key !== '24h' && spanSec >= 48 * 3600) {
+            return (d.getMonth() + 1) + '/' + d.getDate();
+        }
+        /* 跨度很小时精确到分钟，否则按整点小时显示（采样点代表的就是那个小时） */
+        if (spanSec < 2 * 3600) {
+            return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+        }
+        return pad2(d.getHours()) + ':00';
     }
 
     /* ---------------- 取数 ---------------- */
@@ -142,6 +148,15 @@
         var t1 = data[data.length - 1].t;
         var t0 = t1 - RANGES[rangeKey];
         if (rangeKey === '30d') t0 = Math.min(t0, data[0].t);
+
+        /* 数据还没攒够整个区间时，横轴按实际数据收缩，
+           否则刚上线的头几天曲线会挤在最右边一条缝里 */
+        var dataSpan = t1 - data[0].t;
+        if (dataSpan < (t1 - t0) * 0.6) {
+            var padSec = Math.max(300, dataSpan * 0.08);
+            t0 = data[0].t - padSec;
+            t1 = data[data.length - 1].t + padSec;
+        }
         if (t1 === t0) t1 = t0 + 1;
 
         var maxObs = 0;
@@ -171,15 +186,22 @@
         }
         grid += '</g>';
 
-        /* X 轴刻度：从最右（最后一次采样）往回推，保证两端都有标签。
-           24 小时用 5 小时步长，避免首尾落在同一时刻出现两个一样的标签 */
+        /* X 轴刻度：从最右（最后一次采样）往回推，保证两端都有标签；
+           数据跨度比步长还小时均分 4 段，免得只剩一个刻度 */
+        var spanSec = t1 - t0;
         var stepH = rangeKey === '24h' ? 5 : (rangeKey === '7d' ? 24 : 24 * 5);
         var stepSec = stepH * 3600;
-        for (var tk = t1; tk >= t0 - 1; tk -= stepSec) {
-            var tx = X(tk);
-            var anchor = (tk === t1) ? 'end' : ((tk - stepSec < t0) ? 'start' : 'middle');
+        var ticks = [];
+        if (spanSec < stepSec * 2) {
+            for (var ti = 0; ti <= 4; ti++) ticks.push(t0 + spanSec * ti / 4);
+        } else {
+            for (var tk = t1; tk >= t0 - 1; tk -= stepSec) ticks.push(tk);
+        }
+        for (var ix = 0; ix < ticks.length; ix++) {
+            var tx = X(ticks[ix]);
+            var anchor = ix === 0 ? 'end' : (ix === ticks.length - 1 ? 'start' : 'middle');
             axis += '<text x="' + tx.toFixed(1) + '" y="' + (H - 7) +
-                '" text-anchor="' + anchor + '">' + fmtAxis(tk, rangeKey) + '</text>';
+                '" text-anchor="' + anchor + '">' + fmtAxis(ticks[ix], rangeKey, spanSec) + '</text>';
         }
         axis += '</g>';
 
