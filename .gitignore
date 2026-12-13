@@ -1,0 +1,8 @@
+# 打包产物（tools/build_dist.py 生成）
+dist/
+
+# 编辑器 / 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*~

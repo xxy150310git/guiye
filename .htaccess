@@ -1,0 +1,50 @@
+# ============================================================
+# 归野 Wiki · 虚拟主机配置（Apache / LiteSpeed 通用）
+# 说明：若访问出现 500 错误，多半是主机禁用了某个模块，
+#      把对应 <IfModule> 段整段删掉即可，其余部分不受影响。
+# ============================================================
+
+# ---------- 默认首页 ----------
+DirectoryIndex index.html
+
+# ---------- 字符集 ----------
+AddDefaultCharset UTF-8
+
+# ---------- 关闭目录列表（主机不允许 Options 时删掉这两行）----------
+Options -Indexes
+
+# ---------- 文本压缩 ----------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+# ---------- 浏览器缓存 ----------
+# 页面与样式改动较频繁，缓存时间保守取；图片和 JSON 按需调整
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html                 "access plus 10 minutes"
+    ExpiresByType text/css                  "access plus 1 day"
+    ExpiresByType application/javascript    "access plus 1 day"
+    ExpiresByType application/json          "access plus 10 minutes"
+    ExpiresByType image/png                 "access plus 30 days"
+    ExpiresByType image/jpeg                "access plus 30 days"
+    ExpiresByType image/svg+xml             "access plus 30 days"
+    ExpiresByType font/woff2                "access plus 30 days"
+</IfModule>
+
+# ---------- 基础安全头 ----------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ---------- 强制 HTTPS ----------
+# 装好 SSL 证书后再取消下面注释（提前开启会导致全站打不开）
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# </IfModule>

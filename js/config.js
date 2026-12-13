@@ -19,7 +19,15 @@ window.WIKI_CONFIG = {
         timeoutMs: 8000,           // 单次请求超时（毫秒）
         slots: 7,                  // 服务器人数上限（接口返回上限时以接口为准）
         // 在线趋势数据：tools/sample_status.py 每小时追加，GitHub Actions 自动提交
-        historyUrl: 'data/status-history.json'
+        /* 镜像站（子目录副本）里的 JSON 是上传那一刻的快照，会一直停在旧时间。
+           所以只要不在主站，就读主站的同源地址（Pages 带 ACAO: *，可跨域），
+           曲线始终是最新的；本地预览仍读同目录的 data/ 文件。 */
+        historyUrl: (function () {
+            var h = location.hostname;
+            var isLocal = (h === 'localhost' || h === '127.0.0.1' || h === '');
+            if (isLocal || h === 'gy-wiki.cc.cd') return 'data/status-history.json';
+            return 'https://gy-wiki.cc.cd/data/status-history.json';
+        })()
     },
 
     /* ---------- 实时地图（可选） ---------- */
