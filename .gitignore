@@ -1,6 +1,9 @@
 # 打包产物（tools/build_dist.py 生成）
 dist/
 
+# 部署脚本含密钥，绝不能提交到公开仓库
+tools/deploy.php
+
 # 编辑器 / 系统文件
 .DS_Store
 Thumbs.db
