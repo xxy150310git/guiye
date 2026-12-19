@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>常见问题 · 筑城记 Wiki</title>
-    <meta name="description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、状态查询、规则与申诉联系方式。" />
+    <meta name="description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、实时地图、状态查询、规则与申诉联系方式。" />
     <!-- 分享卡片：QQ / 微信 / Twitter 抓取这一组 -->
     <link rel="canonical" href="https://gy-wiki.cc.cd/faq.html" />
     <meta name="theme-color" content="#1e2229" />
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="筑城记 Wiki" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="常见问题 · 筑城记服务器" />
-    <meta property="og:description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、状态查询、规则与申诉联系方式。" />
+    <meta property="og:description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、实时地图、状态查询、规则与申诉联系方式。" />
     <meta property="og:url" content="https://gy-wiki.cc.cd/faq.html" />
     <meta property="og:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="筑城记 · 生存服务器" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="常见问题 · 筑城记服务器" />
-    <meta name="twitter:description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、状态查询、规则与申诉联系方式。" />
+    <meta name="twitter:description" content="筑城记生存服务器常见问题：如何进服、必备模组下载、城镇建设、实时地图、状态查询、规则与申诉联系方式。" />
     <meta name="twitter:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -50,7 +50,7 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>筑城记 Wiki</span>
-            <small>v3.8</small>
+            <small>v3.9</small>
         </div>
 
         <nav class="sidebar-nav">
@@ -284,7 +284,7 @@
                         <div class="accordion-body" id="faq-map">
                             <p>打开 <a href="map.html" class="link-icon">服务器地图</a> 即可。它按真实坐标系绘制，支持拖拽平移、滚轮缩放、<strong>两点测距</strong>和 <strong>1024 / 512 格覆盖圈</strong>检查，不依赖任何服务器插件。</p>
                             <p>想核对城镇与高铁站的距离时特别好用：切到「测距」点两点，或者切到「覆盖圈」点一下城镇中心，就能看到 1024 格和 512 格的边界。</p>
-                            <p>如果需要看到真实地形与建筑渲染（BlueMap / squaremap 那种），需要服务器端安装插件并开放网页端口；接入后在 <code class="code-inline">js/config.js</code> 填 <code class="code-inline">map.url</code>，首页与地图页会自动切换。</p>
+                            <p>想看真实地形与建筑渲染，可以直接打开 <a href="http://zjt.rainplay.cn:47615/" target="_blank" rel="noopener" class="link-icon">BlueMap 实时地图 <i class="fas fa-external-link-alt"></i></a>（3D 视图，可在主世界 / 下界 / 末地之间切换）。</p>
                             <p>当前世界：<span data-cfg="server.world">筑城记 · 生存大陆</span>，主城坐标 <code class="code-inline">0, 64, 0</code>。</p>
                         </div>
                     </div>
@@ -292,27 +292,21 @@
                     <div class="accordion-item">
                         <div class="accordion-header" data-target="faq-map-live">
                             <span class="accordion-icon"><i class="fas fa-satellite-dish"></i></span>
-                            <span class="accordion-title">怎么接入实时渲染地图（服主向）</span>
-                            <span class="accordion-badge">进阶</span>
+                            <span class="accordion-title">BlueMap 实时地图怎么看？</span>
+                            <span class="accordion-badge">已上线</span>
                             <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                         </div>
                         <div class="accordion-body" id="faq-map-live">
-                            <p>交互地图不依赖插件，但想看<strong>真实地形与建筑渲染</strong>（BlueMap 那种 3D 视图），需要服务端装插件并额外开一个网页端口。整个流程就 5 步：</p>
-                            <ol style="margin:0.5rem 0 0.5rem 1.3rem;line-height:1.9;">
-                                <li><strong>下载</strong> BlueMap 的 <strong>NeoForge 版</strong>（选支持 1.21.1 的版本），放进服务器的 <code class="code-inline">mods/</code> 文件夹。</li>
-                                <li><strong>重启服务器</strong>，BlueMap 会自动生成配置目录 <code class="code-inline">config/bluemap/</code>。</li>
-                                <li>编辑 <code class="code-inline">core.conf</code>，把 <code class="code-inline">accept-download</code> 改成 <code class="code-inline">true</code>（同意它从 Mojang 下载材质，否则不渲染）。</li>
-                                <li>编辑 <code class="code-inline">webserver.conf</code>，把 <code class="code-inline">port</code> 改成雨云面板分配给你的<strong>空闲端口</strong>；同时在雨云控制台把这个端口<strong>开放 / 映射</strong>出来。</li>
-                                <li>控制台执行 <code class="code-inline">/bluemap reload</code>，用 <code class="code-inline">/bluemap</code> 看进度；渲染完浏览器访问 <code class="code-inline">http://服务器地址:端口/</code> 确认能打开。</li>
-                            </ol>
-                            <p>确认能访问后，把地址填进 <code class="code-inline">js/config.js</code> 的 <code class="code-inline">map.url</code>，首页与地图页就会自动出现实时地图入口，地图页还支持内嵌全屏浏览。</p>
-                            <p><strong>两个坑提前说：</strong></p>
-                            <ul>
-                                <li>本站是 <strong>https</strong>，如果 BlueMap 给的是 <strong>http</strong> 地址，浏览器会以「混合内容」为由拒绝内嵌，只能新窗口打开（站点已自动降级，不会白屏）。想内嵌就得给地图配一层 https 反代。</li>
-                                <li>首次渲染整张世界地图可能跑<strong>几小时</strong>，期间服务器 CPU 会偏高，建议先让它慢慢跑，别中途重启。</li>
+                            <p>实时渲染地图已部署为 <strong>BlueMap</strong>，地址：<a href="http://zjt.rainplay.cn:47615/" target="_blank" rel="noopener" class="link-icon">http://zjt.rainplay.cn:47615/ <i class="fas fa-external-link-alt"></i></a>。浏览器直接打开即可，不用装模组，也不用登录游戏。</p>
+                            <ul style="margin:0.5rem 0 0.5rem 1.3rem;line-height:1.9;">
+                                <li><strong>3D 视图</strong>：鼠标拖动旋转视角，滚轮缩放，能看真实地形、建筑、铁路与城镇。</li>
+                                <li><strong>多世界</strong>：支持在主世界、下界、末地之间切换。</li>
+                                <li><strong>只读地图</strong>：只是看地图，不能在里面移动或操作角色。</li>
                             </ul>
+                            <p>首次打开要加载地图资源，网络慢时多等几秒；如果画面一直转圈，刷新一下或换个时间再试。</p>
+                            <p><strong>为什么首页没有直接嵌进去？</strong> 本站是 <strong>https</strong>，而 BlueMap 是 <strong>http</strong> 地址，浏览器会以「混合内容」为由拦截内嵌。所以首页与地图页只提供「新窗口打开」按钮，站点已做自动降级，不会白屏。</p>
                             <div class="info-note">
-                                <i class="fas fa-lightbulb"></i> 如果只想「查坐标、量距离、看覆盖范围」，现有的<a href="map.html" class="link-icon">交互地图</a>已经完全够用，不必折腾插件。
+                                <i class="fas fa-lightbulb"></i> 查坐标、量距离、看 1024 / 512 覆盖圈，用本站的<a href="map.html" class="link-icon">交互地图</a>更快；看真实地形和建筑，用 BlueMap。
                             </div>
                         </div>
                     </div>

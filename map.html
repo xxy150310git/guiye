@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>服务器地图 · 筑城记 Wiki</title>
-    <meta name="description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查。" />
+    <meta name="description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查，并接入 BlueMap 实时 3D 渲染。" />
     <!-- 分享卡片：QQ / 微信 / Twitter 抓取这一组 -->
     <link rel="canonical" href="https://gy-wiki.cc.cd/map.html" />
     <meta name="theme-color" content="#1e2229" />
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="筑城记 Wiki" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="服务器地图 · 筑城记服务器" />
-    <meta property="og:description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查。" />
+    <meta property="og:description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查，并接入 BlueMap 实时 3D 渲染。" />
     <meta property="og:url" content="https://gy-wiki.cc.cd/map.html" />
     <meta property="og:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="筑城记 · 生存服务器" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="服务器地图 · 筑城记服务器" />
-    <meta name="twitter:description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查。" />
+    <meta name="twitter:description" content="筑城记生存服务器交互式地图：坐标网格、拖拽缩放、两点测距、1024/512 格高铁覆盖圈检查，并接入 BlueMap 实时 3D 渲染。" />
     <meta name="twitter:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -50,7 +50,7 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>筑城记 Wiki</span>
-            <small>v3.8</small>
+            <small>v3.9</small>
         </div>
 
         <nav class="sidebar-nav">
@@ -91,7 +91,7 @@
                     <i class="fas fa-map-pin"></i> <span data-cfg="server.world">筑城记 · 生存大陆</span>
                     <span class="badge"><i class="fas fa-crosshairs"></i> 交互式</span>
                     <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
-                        <i class="far fa-clock"></i> 2026-12-11
+                        <i class="far fa-clock"></i> 2026-12-19
                     </span>
                 </div>
             </header>
@@ -101,7 +101,7 @@
                 <i class="fas fa-info-circle"></i>
                 <div>
                     <strong>坐标示意地图</strong>：按真实坐标系绘制，可拖拽、缩放、测距。
-                    <span id="liveMapSlot">实时渲染（BlueMap）待接入；在 <code>js/config.js</code> 填 <code>map.url</code> 后自动切换。</span>
+                    <span id="liveMapSlot">实时渲染（BlueMap）已接入，<a href="http://zjt.rainplay.cn:47615/" target="_blank" rel="noopener" class="link-icon">新窗口打开 <i class="fas fa-external-link-alt"></i></a>（本站为 https，地图为 http，无法内嵌）。</span>
                 </div>
             </div>
 
@@ -218,10 +218,11 @@
             <div class="home-card" style="margin-top:1.2rem;">
                 <div class="card-title"><i class="fas fa-layer-group"></i> 关于实时地图</div>
                 <div class="card-body">
-                    <p>本页不依赖服务器插件，纯前端按坐标绘制，所以<strong>任何时候都能打开</strong>。如果你希望看到真实地形渲染（建筑、地形、玩家位置），需要在服务器端安装 <strong>BlueMap</strong> 或 <strong>squaremap</strong>，开放网页端口后把地址填进 <code>js/config.js</code> 的 <code>map.url</code>，本页与首页都会自动切换为实时地图。</p>
+                    <p>本页不依赖服务器插件，纯前端按坐标绘制，所以<strong>任何时候都能打开</strong>。想看真实地形与建筑渲染，服务器已接入 <strong>BlueMap</strong> 实时 3D 地图，可在主世界 / 下界 / 末地之间切换。</p>
                     <div class="info-note">
-                        <i class="fas fa-server"></i> 当前检测：<code>zjt.rainplay.cn</code> 的 8100 / 8123 / 8080 等常见地图端口<strong>均未开放</strong>，因此暂无可嵌入的实时渲染。
-                        <a href="faq.html#faq-map-live" class="link-icon">查看接入步骤</a>
+                        <i class="fas fa-satellite-dish"></i> <strong>BlueMap 已上线</strong>：<a href="http://zjt.rainplay.cn:47615/" target="_blank" rel="noopener" class="link-icon">zjt.rainplay.cn:47615 <i class="fas fa-external-link-alt"></i></a>
+                        —— 本站是 https、地图服务是 http，浏览器不允许内嵌，请在新窗口打开。
+                        <a href="faq.html#faq-map-live" class="link-icon">查看说明</a>
                     </div>
                 </div>
             </div>
