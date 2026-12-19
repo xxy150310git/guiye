@@ -103,7 +103,7 @@ def render(doc):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='采样归野服务器在线人数')
+    ap = argparse.ArgumentParser(description='采样筑城记服务器在线人数')
     ap.add_argument('--host', default=DEFAULT_HOST)
     ap.add_argument('--port', type=int, default=DEFAULT_PORT)
     ap.add_argument('--keep-days', type=int, default=KEEP_DAYS)

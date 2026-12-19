@@ -42,7 +42,7 @@
     </g>
 
     <!-- 主标题 -->
-    <text x="72" y="268" font-size="82" font-weight="700" fill="#eef4fb" letter-spacing="2">归野 · 生存服务器</text>
+    <text x="72" y="268" font-size="82" font-weight="700" fill="#eef4fb" letter-spacing="2">筑城记 · 生存服务器</text>
 
     <!-- 副标题 -->
     <text x="74" y="330" font-size="31" fill="#8b98a5" letter-spacing="1">
@@ -54,7 +54,7 @@
     <!-- 信息胶囊 -->
     <g font-size="25">
         <rect x="72" y="424" width="350" height="58" rx="29" fill="#2d7aff" fill-opacity="0.13" stroke="#58a6ff" stroke-opacity="0.35" />
-        <text x="96" y="462" fill="#cfe4ff" font-family="Consolas, SF Mono, monospace" font-size="24">zjt.rainplay.cn:19532</text>
+        <text x="96" y="462" fill="#cfe4ff" font-family="Consolas, SF Mono, monospace" font-size="24">zjt.rainplay.cn:59372</text>
 
         <rect x="468" y="424" width="172" height="58" rx="29" fill="#2d7aff" fill-opacity="0.13" stroke="#58a6ff" stroke-opacity="0.35" />
         <text x="492" y="462" fill="#cfe4ff">上限 7 人</text>
@@ -64,7 +64,7 @@
     </g>
 
     <!-- 页脚 -->
-    <text x="72" y="574" font-size="22" fill="#5f7080">归野 Wiki · 规则 / 下载 / 地图 / 车次号</text>
+    <text x="72" y="574" font-size="22" fill="#5f7080">筑城记 Wiki · 规则 / 下载 / 地图 / 车次号</text>
     <text x="1128" y="574" font-size="23" fill="#7f95ab" text-anchor="end"
           font-family="Consolas, SF Mono, monospace">gy-wiki.cc.cd</text>
 </svg>
