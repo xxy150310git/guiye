@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>服务器规定 · 归野 Wiki</title>
-    <meta name="description" content="归野生存服务器完整规则：卡服、物品、铁路、地铁、城镇、行为与处罚。" />
+    <meta name="description" content="归野生存服务器完整规则：卡服、物品、城镇、铁路、地铁、行为与处罚。" />
     <!-- 分享卡片：QQ / 微信 / Twitter 抓取这一组 -->
     <link rel="canonical" href="https://gy-wiki.cc.cd/rules.html" />
     <meta name="theme-color" content="#1e2229" />
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="归野 Wiki" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="服务器规定 · 归野服务器" />
-    <meta property="og:description" content="归野生存服务器完整规则：卡服、物品、铁路、地铁、城镇、行为与处罚。" />
+    <meta property="og:description" content="归野生存服务器完整规则：卡服、物品、城镇、铁路、地铁、行为与处罚。" />
     <meta property="og:url" content="https://gy-wiki.cc.cd/rules.html" />
     <meta property="og:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="归野 · 生存服务器" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="服务器规定 · 归野服务器" />
-    <meta name="twitter:description" content="归野生存服务器完整规则：卡服、物品、铁路、地铁、城镇、行为与处罚。" />
+    <meta name="twitter:description" content="归野生存服务器完整规则：卡服、物品、城镇、铁路、地铁、行为与处罚。" />
     <meta name="twitter:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -50,7 +50,7 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>归野 Wiki</span>
-            <small>v3.6</small>
+            <small>v3.7</small>
         </div>
 
         <nav class="sidebar-nav">
@@ -70,6 +70,7 @@
                 <a href="news-nye.html"><i class="fas fa-train"></i> 跨年专列</a>
                 <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
                 <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-town"><i class="fas fa-city"></i> 城镇规划</a>
                 <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
                 <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
             </div>
@@ -90,7 +91,7 @@
                     <i class="fas fa-map-pin"></i> 归野 · 生存服务器
                     <span class="badge"><i class="fas fa-check-circle"></i> 生效中</span>
                     <span style="color:var(--text-muted);font-size:0.8rem;margin-left:0.3rem;">
-                        <i class="far fa-clock"></i> 2026-11-21
+                        <i class="far fa-clock"></i> 2026-12-19
                     </span>
                 </div>
             </header>
@@ -229,7 +230,7 @@
                                 <div class="rule-body">
                                     <strong>禁止复制「无法量产」物品</strong>
                                     <span class="tag danger">禁令</span>
-                                    <p style="margin-top:0.3rem;">严禁使用物品复制机（含各类红石复制装置、机械动力自动化复制结构等）复制 <strong>无法量产</strong> 的物品。此类物品在正常游玩中获取数量有限，复制会直接破坏服务器经济与进度平衡。</p>
+                                    <p style="margin-top:0.3rem;">严禁使用物品复制机（含各类红石复制装置、模组自动化复制结构等）复制 <strong>无法量产</strong> 的物品。此类物品在正常游玩中获取数量有限，复制会直接破坏服务器经济与进度平衡。</p>
                                     <p style="margin-top:0.3rem;">包括但不限于：</p>
                                     <ul>
                                         <li>下界之星、龙蛋、鞘翅等唯一性或极稀有物品</li>
@@ -277,16 +278,216 @@
                     </div>
                 </div>
 
+                <!-- 城镇篇 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" data-target="acc-town">
+                        <span class="accordion-icon"><i class="fas fa-city"></i></span>
+                        <span class="accordion-title">城镇篇</span>
+                        <span class="accordion-badge" style="background:#dafbe1;color:#1a7f37;">核心玩法</span>
+                        <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body" id="acc-town">
+                        <div class="rule-card" id="rule-10">
+                            <div class="rule-head">
+                                <span class="rule-number">#1</span>
+                                <div class="rule-body">
+                                    <strong>城镇创建与登记</strong>
+                                    <span class="tag green">登记</span>
+                                    <p style="margin-top:0.3rem;">新建城镇须在游戏内使用「模拟大都市」的 <strong>城市核心</strong> 创建，并向管理组登记：<strong>城镇名称、城市核心坐标、规划范围</strong> 与分期建设计划。</p>
+                                    <p style="margin-top:0.3rem;">登记后在该范围内享有优先建设权，同时承担相应的建设与维护责任；未登记区域出现规划冲突时，以先登记者为准。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-draw-polygon"></i>
+                                        城市核心是城镇的起点，请勿随意拆除或移位；确需变更核心位置，须先向管理组报备并更新登记。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-11">
+                            <div class="rule-head">
+                                <span class="rule-number">#2</span>
+                                <div class="rule-body">
+                                    <strong>边界认领与扩建</strong>
+                                    <span class="tag warn">边界</span>
+                                    <p style="margin-top:0.3rem;">城镇用地通过「模拟大都市」的 <strong>认领区块</strong> 逐步扩展，规划与认领范围应预留扩建余地；扩建不得侵入他人已登记区域、公共区域或既有建筑。</p>
+                                    <p style="margin-top:0.3rem;">出现边界争议时先自行协商，协商不成由管理组依据 <strong>登记时间与建设完成度</strong> 裁定。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-border-all"></i>
+                                        认领区块时留意相邻城镇与公共设施的缓冲带，别把别人的道路、车站或农场圈进自己的领地。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-12">
+                            <div class="rule-head">
+                                <span class="rule-number">#3</span>
+                                <div class="rule-body">
+                                    <strong>对外交通衔接</strong>
+                                    <span class="tag info">通勤</span>
+                                    <p style="margin-top:0.3rem;">城镇选址或规划时，必须确保其 <strong>中心区域 1024 格范围内</strong> 设有高铁车站；若车站距离超过 <strong>512 格</strong>，则必须配备有效的通勤连接（如地铁、公交或城镇道路接驳）。</p>
+                                    <p style="margin-top:0.3rem;">鼓励城镇道路与周边车站、其他城镇顺畅衔接，形成连贯的交通网络。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-people-arrows"></i>
+                                        确保城镇居民便捷接入服务器主要交通网络。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-13">
+                            <div class="rule-head">
+                                <span class="rule-number">#4</span>
+                                <div class="rule-body">
+                                    <strong>道路规划与照明</strong>
+                                    <span class="tag">安全</span>
+                                    <p style="margin-top:0.3rem;">城镇内部道路规划须清晰合理，<strong>主干道</strong> 宽度不得小于 <span class="code-inline">5</span> 格，保证双向通行及紧急疏散。</p>
+                                    <p style="margin-top:0.3rem;">所有道路（尤其是主干道和居民区街道）需配备 <strong>充足路灯或照明设施</strong>，保证夜间安全；道路两侧应留出行人通行与设施安装空间，不得被建筑或围墙挤占。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-lightbulb"></i>
+                                        营造宜居、安全的夜间环境。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-14">
+                            <div class="rule-head">
+                                <span class="rule-number">#5</span>
+                                <div class="rule-body">
+                                    <strong>功能分区与建筑放置</strong>
+                                    <span class="tag">规划</span>
+                                    <p style="margin-top:0.3rem;">城镇建设应合理划分功能区（住宅、商业、公共服务、工业等），工业设施按 <a href="#rule-15" class="link-icon">城镇篇 #6</a> 的要求布置在城镇边缘的独立区域。</p>
+                                    <p style="margin-top:0.3rem;">使用「模拟大都市」的 <strong>建造箱</strong> 等工具放置建筑时，须先预览确认落点，确保位于本城镇规划范围内且不占用道路、广场、绿地等公共空间，不覆盖他人建筑或堵死通道。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-cube"></i>
+                                        误放建筑造成他人损失或破坏地形的，须原样修复或与受影响玩家协商赔偿。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-15">
+                            <div class="rule-head">
+                                <span class="rule-number">#6</span>
+                                <div class="rule-body">
+                                    <strong>禁止大型工业设施</strong>
+                                    <span class="tag danger">禁止</span>
+                                    <p style="margin-top:0.3rem;">为维护居住品质，城镇区域内 <strong>严格禁止</strong> 设立大型工业设施（大型工厂、重型加工场等）。这些设施可能产生持续噪音、视觉污染或影响游戏性能。</p>
+                                    <div class="callout warning">
+                                        <i class="fas fa-bell"></i>
+                                        营造宁静、舒适的居住体验。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-16">
+                            <div class="rule-head">
+                                <span class="rule-number">#7</span>
+                                <div class="rule-body">
+                                    <strong>建筑高度与景观协调</strong>
+                                    <span class="tag">美学</span>
+                                    <p style="margin-top:0.3rem;">建筑高度无严格上限，但应充分考虑与周边自然景观、既有建筑群的协调性。避免突兀、比例失调的巨型结构，提倡 <strong>多样化和有层次的建筑风格</strong>，形成和谐统一的视觉印象。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-17">
+                            <div class="rule-head">
+                                <span class="rule-number">#8</span>
+                                <div class="rule-body">
+                                    <strong>公共区域整洁有序</strong>
+                                    <span class="tag danger">强制</span>
+                                    <p style="margin-top:0.3rem;">所有公共区域（广场、公园、街道、社区中心）必须保持整洁。</p>
+                                    <ul>
+                                        <li>严禁随意丢弃物品、堆放垃圾</li>
+                                        <li>严禁私自搭建临时性或违章建筑</li>
+                                    </ul>
+                                    <div class="callout danger">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <strong>违规处理：</strong> 收到整改通知后若未在规定时间内处理，相关物品或建筑将 <strong>强制拆除</strong>，玩家可能受到处罚。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-18">
+                            <div class="rule-head">
+                                <span class="rule-number">#9</span>
+                                <div class="rule-body">
+                                    <strong>NPC 居民管理</strong>
+                                    <span class="tag info">居民</span>
+                                    <p style="margin-top:0.3rem;">城镇可雇佣「模拟大都市」的居民 NPC 参与建造、耕作、商业、工业与物流等工作。NPC 数量与集中程度须合理，不得以刷 NPC 的方式堆人数、囤物资或造成服务器卡顿。</p>
+                                    <p style="margin-top:0.3rem;">NPC 的工作区域、居住建筑与物品流转线路应保持照明和通行条件，必要时设置围栏或门禁，避免 NPC 走失、卡墙或干扰其他玩家。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-users"></i>
+                                        大批量增加 NPC 前建议先评估服务器性能，并遵守卡服篇相关规定。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-19">
+                            <div class="rule-head">
+                                <span class="rule-number">#10</span>
+                                <div class="rule-body">
+                                    <strong>城镇资金与物流</strong>
+                                    <span class="tag green">经济</span>
+                                    <p style="margin-top:0.3rem;">「模拟大都市」的城镇资金、税收与仓库物资归城镇集体所有，由城镇创建者及其授权成员管理；未经许可不得挪用、透支或恶意干扰他人城镇的财政与物资流转。</p>
+                                    <p style="margin-top:0.3rem;">玩家之间因城镇共建、资金分摊或物资分配产生的纠纷属自愿行为，风险自负；管理组可协助核查游戏内记录，但不强制赔付。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-receipt"></i>
+                                        大额物资与资金安排建议在群内留痕，方便日后核对。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-20">
+                            <div class="rule-head">
+                                <span class="rule-number">#11</span>
+                                <div class="rule-body">
+                                    <strong>成员权限与城镇转让</strong>
+                                    <span class="tag">协作</span>
+                                    <p style="margin-top:0.3rem;">城镇的成员加入、权限分配与移除由城镇创建者负责，请勿随意把管理权限授予不熟悉的玩家；因权限管理不善造成的损失由城镇自行承担。</p>
+                                    <p style="margin-top:0.3rem;">城镇合并、转让或变更创建者，须向管理组报备并更新登记信息；城镇名称或城市核心位置的变更遵循同样流程。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-user-shield"></i>
+                                        权限调整后记得检查仓库与关键建筑的访问权限，避免遗漏。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rule-card" id="rule-21">
+                            <div class="rule-head">
+                                <span class="rule-number">#12</span>
+                                <div class="rule-body">
+                                    <strong>闲置城镇提醒与清理</strong>
+                                    <span class="tag warn">动态调整</span>
+                                    <p style="margin-top:0.3rem;">长期无人建设、核心功能停摆或无人维护的城镇，管理组将先联系创建者确认情况；逾期未回应且影响周边区域规划的，管理组有权撤销登记并清理废弃建筑。</p>
+                                    <p style="margin-top:0.3rem;">城镇主动解散或放弃时，应提前告知管理组，并自行处理成员安置与物资归属。</p>
+                                    <div class="callout">
+                                        <i class="fas fa-hourglass-half"></i>
+                                        暂时没空打理城镇，也欢迎在群里和管理组说一声，避免被误判为废弃。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 铁路篇 -->
                 <div class="accordion-item">
                     <div class="accordion-header" data-target="acc-rail">
                         <span class="accordion-icon"><i class="fas fa-train"></i></span>
                         <span class="accordion-title">铁路篇</span>
-                        <span class="accordion-badge" style="background:#ddf4ff;color:#0550ae;">机械动力</span>
+                        <span class="accordion-badge" style="background:#ddf4ff;color:#0550ae;">交通</span>
                         <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="accordion-body" id="acc-rail">
-                        <div class="rule-card" id="rule-10">
+                        <div class="rule-card" id="rule-22">
                             <div class="rule-head">
                                 <span class="rule-number">#1</span>
                                 <div class="rule-body">
@@ -307,7 +508,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-11">
+                        <div class="rule-card" id="rule-23">
                             <div class="rule-head">
                                 <span class="rule-number">#2</span>
                                 <div class="rule-body">
@@ -318,7 +519,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-12">
+                        <div class="rule-card" id="rule-24">
                             <div class="rule-head">
                                 <span class="rule-number">#3</span>
                                 <div class="rule-body">
@@ -329,7 +530,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-13">
+                        <div class="rule-card" id="rule-25">
                             <div class="rule-head">
                                 <span class="rule-number">#4</span>
                                 <div class="rule-body">
@@ -344,7 +545,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-14">
+                        <div class="rule-card" id="rule-26">
                             <div class="rule-head">
                                 <span class="rule-number">#5</span>
                                 <div class="rule-body">
@@ -355,20 +556,9 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-15">
+                        <div class="rule-card" id="rule-27">
                             <div class="rule-head">
                                 <span class="rule-number">#6</span>
-                                <div class="rule-body">
-                                    <strong>统一使用「机械动力」模组</strong>
-                                    <span class="tag green">强制</span>
-                                    <p style="margin-top:0.3rem;">服务器内所有铁路及相关设施必须使用 <strong>「机械动力」</strong> 模组建造。该模组提供丰富的轨道组件、信号系统和动力装置，支持复杂、真实的铁路运营模拟。</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-16">
-                            <div class="rule-head">
-                                <span class="rule-number">#7</span>
                                 <div class="rule-body">
                                     <strong>线路命名与标识规范</strong>
                                     <span class="tag">规范</span>
@@ -382,9 +572,9 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-17">
+                        <div class="rule-card" id="rule-28">
                             <div class="rule-head">
-                                <span class="rule-number">#8</span>
+                                <span class="rule-number">#7</span>
                                 <div class="rule-body">
                                     <strong>停运、改线与拆除须报备</strong>
                                     <span class="tag warn">动态调整</span>
@@ -404,11 +594,11 @@
                     <div class="accordion-header" data-target="acc-metro">
                         <span class="accordion-icon"><i class="fas fa-subway"></i></span>
                         <span class="accordion-title">地铁篇</span>
-                        <span class="accordion-badge" style="background:#ddf4ff;color:#0550ae;">机械动力</span>
+                        <span class="accordion-badge" style="background:#ddf4ff;color:#0550ae;">交通</span>
                         <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="accordion-body" id="acc-metro">
-                        <div class="rule-card" id="rule-18">
+                        <div class="rule-card" id="rule-29">
                             <div class="rule-head">
                                 <span class="rule-number">#1</span>
                                 <div class="rule-body">
@@ -419,7 +609,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-19">
+                        <div class="rule-card" id="rule-30">
                             <div class="rule-head">
                                 <span class="rule-number">#2</span>
                                 <div class="rule-body">
@@ -430,7 +620,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-20">
+                        <div class="rule-card" id="rule-31">
                             <div class="rule-head">
                                 <span class="rule-number">#3</span>
                                 <div class="rule-body">
@@ -445,20 +635,9 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-21">
+                        <div class="rule-card" id="rule-32">
                             <div class="rule-head">
                                 <span class="rule-number">#4</span>
-                                <div class="rule-body">
-                                    <strong>统一使用「机械动力」模组</strong>
-                                    <span class="tag green">强制</span>
-                                    <p style="margin-top:0.3rem;">地铁系统必须使用 <strong>「机械动力」</strong> 模组（含其铁路扩展组件）建造。该模组提供轨道、列车、信号系统与站台设施等专业化组件，可实现地铁与城市轨道交通的高度仿真运营体验。</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-22">
-                            <div class="rule-head">
-                                <span class="rule-number">#5</span>
                                 <div class="rule-body">
                                     <strong>站距与换乘设计</strong>
                                     <span class="tag info">工程规范</span>
@@ -471,129 +650,13 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-23">
+                        <div class="rule-card" id="rule-33">
                             <div class="rule-head">
-                                <span class="rule-number">#6</span>
+                                <span class="rule-number">#5</span>
                                 <div class="rule-body">
                                     <strong>站台安全与导向</strong>
                                     <span class="tag">安全</span>
                                     <p style="margin-top:0.3rem;">站台须设置安全设施（屏蔽门、护栏或安全线），并配备充足照明与清晰导向标识。地下车站须保证疏散通道畅通，不得堆放杂物或封闭出入口。</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 城镇篇 -->
-                <div class="accordion-item">
-                    <div class="accordion-header" data-target="acc-town">
-                        <span class="accordion-icon"><i class="fas fa-city"></i></span>
-                        <span class="accordion-title">城镇篇</span>
-                        <span class="accordion-badge">宜居</span>
-                        <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
-                    </div>
-                    <div class="accordion-body" id="acc-town">
-                        <div class="rule-card" id="rule-24">
-                            <div class="rule-head">
-                                <span class="rule-number">#1</span>
-                                <div class="rule-body">
-                                    <strong>高铁车站覆盖要求</strong>
-                                    <span class="tag info">通勤</span>
-                                    <p style="margin-top:0.3rem;">城镇选址或规划时，必须确保其 <strong>中心区域 1024 格范围内</strong> 设有高铁车站。若高铁站距离超过 <strong>512 格</strong>，则必须配备有效的通勤连接（如地铁或公交系统）。</p>
-                                    <div class="callout">
-                                        <i class="fas fa-people-arrows"></i>
-                                        确保城镇居民便捷接入服务器主要交通网络。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-25">
-                            <div class="rule-head">
-                                <span class="rule-number">#2</span>
-                                <div class="rule-body">
-                                    <strong>道路规划 · 照明</strong>
-                                    <span class="tag">安全</span>
-                                    <p style="margin-top:0.3rem;">城镇内部道路规划需清晰合理。</p>
-                                    <ul>
-                                        <li><strong>主干道</strong> 宽度不得小于 <span class="code-inline">5</span> 格，保证双向通行及紧急疏散。</li>
-                                        <li>所有道路（尤其是主干道和居民区街道）需配备 <strong>充足路灯或照明设施</strong>，保证夜间安全。</li>
-                                    </ul>
-                                    <div class="callout">
-                                        <i class="fas fa-lightbulb"></i>
-                                        营造宜居、安全的夜间环境。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-26">
-                            <div class="rule-head">
-                                <span class="rule-number">#3</span>
-                                <div class="rule-body">
-                                    <strong>建筑高度与景观协调</strong>
-                                    <span class="tag">美学</span>
-                                    <p style="margin-top:0.3rem;">建筑高度无严格上限，但应充分考虑与周边自然景观、既有建筑群的协调性。避免突兀、比例失调的巨型结构，提倡 <strong>多样化和有层次的建筑风格</strong>，形成和谐统一的视觉印象。</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-27">
-                            <div class="rule-head">
-                                <span class="rule-number">#4</span>
-                                <div class="rule-body">
-                                    <strong>禁止大型工业设施</strong>
-                                    <span class="tag danger">禁止</span>
-                                    <p style="margin-top:0.3rem;">为维护居住品质，城镇区域内 <strong>严格禁止</strong> 设立大型工业设施（大型工厂、重型加工场等）。这些设施可能产生持续噪音、视觉污染或影响游戏性能。</p>
-                                    <div class="callout warning">
-                                        <i class="fas fa-bell"></i>
-                                        营造宁静、舒适的居住体验。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-28">
-                            <div class="rule-head">
-                                <span class="rule-number">#5</span>
-                                <div class="rule-body">
-                                    <strong>公共区域整洁有序</strong>
-                                    <span class="tag danger">强制</span>
-                                    <p style="margin-top:0.3rem;">所有公共区域（广场、公园、街道、社区中心）必须保持整洁。</p>
-                                    <ul>
-                                        <li>严禁随意丢弃物品、堆放垃圾</li>
-                                        <li>严禁私自搭建临时性或违章建筑</li>
-                                    </ul>
-                                    <div class="callout danger">
-                                        <i class="fas fa-exclamation-circle"></i>
-                                        <strong>违规处理：</strong> 收到整改通知后若未在规定时间内处理，相关物品或建筑将 <strong>强制拆除</strong>，玩家可能受到处罚。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-29">
-                            <div class="rule-head">
-                                <span class="rule-number">#6</span>
-                                <div class="rule-body">
-                                    <strong>城镇登记与命名</strong>
-                                    <span class="tag green">登记</span>
-                                    <p style="margin-top:0.3rem;">新建城镇须向管理组登记：<strong>城镇名称、中心坐标、规划范围</strong> 与分期建设计划。登记后在该范围内享有优先建设权，同时承担相应的建设与维护责任。</p>
-                                    <div class="callout">
-                                        <i class="fas fa-draw-polygon"></i>
-                                        未登记区域出现规划冲突时，以先登记者为准。
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rule-card" id="rule-30">
-                            <div class="rule-head">
-                                <span class="rule-number">#7</span>
-                                <div class="rule-body">
-                                    <strong>边界预留与扩建争议</strong>
-                                    <span class="tag warn">协商</span>
-                                    <p style="margin-top:0.3rem;">城镇边界应预留扩建余地；扩建不得侵入他人已登记区域或既有建筑。出现边界争议时先自行协商，协商不成由管理组依据 <strong>登记时间与建设完成度</strong> 裁定。</p>
                                 </div>
                             </div>
                         </div>
@@ -609,7 +672,7 @@
                         <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="accordion-body" id="acc-behavior">
-                        <div class="rule-card" id="rule-31">
+                        <div class="rule-card" id="rule-34">
                             <div class="rule-head">
                                 <span class="rule-number">#1</span>
                                 <div class="rule-body">
@@ -624,7 +687,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-32">
+                        <div class="rule-card" id="rule-35">
                             <div class="rule-head">
                                 <span class="rule-number">#2</span>
                                 <div class="rule-body">
@@ -632,7 +695,7 @@
                                     <span class="tag danger">禁令</span>
                                     <p style="margin-top:0.3rem;">严禁使用透视、飞行、杀戮光环、自动瞄准、变速等作弊功能，以及未经管理组批准的辅助模组。</p>
                                     <ul>
-                                        <li><strong>允许：</strong> 小地图（不含洞穴透视）、性能优化模组、光影、服务器指定模组（机械动力等）</li>
+                                        <li><strong>允许：</strong> 小地图（不含洞穴透视）、性能优化模组、光影、服务器指定模组（模拟大都市、JEI 等）</li>
                                         <li><strong>禁止：</strong> 各类作弊客户端与自动化脚本</li>
                                     </ul>
                                     <div class="callout danger">
@@ -643,7 +706,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-33">
+                        <div class="rule-card" id="rule-36">
                             <div class="rule-head">
                                 <span class="rule-number">#3</span>
                                 <div class="rule-body">
@@ -654,7 +717,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-34">
+                        <div class="rule-card" id="rule-37">
                             <div class="rule-head">
                                 <span class="rule-number">#4</span>
                                 <div class="rule-body">
@@ -669,7 +732,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-35">
+                        <div class="rule-card" id="rule-38">
                             <div class="rule-head">
                                 <span class="rule-number">#5</span>
                                 <div class="rule-body">
@@ -695,7 +758,7 @@
                         <span class="accordion-arrow"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="accordion-body" id="acc-punish">
-                        <div class="rule-card" id="rule-36">
+                        <div class="rule-card" id="rule-39">
                             <div class="rule-head">
                                 <span class="rule-number">#1</span>
                                 <div class="rule-body">
@@ -715,7 +778,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-37">
+                        <div class="rule-card" id="rule-40">
                             <div class="rule-head">
                                 <span class="rule-number">#2</span>
                                 <div class="rule-body">
@@ -730,7 +793,7 @@
                             </div>
                         </div>
 
-                        <div class="rule-card" id="rule-38">
+                        <div class="rule-card" id="rule-41">
                             <div class="rule-head">
                                 <span class="rule-number">#3</span>
                                 <div class="rule-body">
@@ -773,12 +836,12 @@
                             <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.4rem;">
                                 <i class="fas fa-cube" style="color:var(--accent-blue);"></i> 模组要求
                             </h4>
-                            <span class="tag green">机械动力</span>
+                            <span class="tag green">模拟大都市</span>
                         </div>
                     </div>
                     <hr style="border:none;border-top:1px solid var(--border-light);margin:1.2rem 0 0.8rem 0;" />
                     <p style="font-size:0.85rem;color:var(--text-muted);">
-                        <i class="far fa-clock"></i> 本规定最后修订于 2026-11-21 · 所有规则解释权归服务器管理团队所有。
+                        <i class="far fa-clock"></i> 本规定最后修订于 2026-12-19 · 所有规则解释权归服务器管理团队所有。
                     </p>
                 </div>
             </section>

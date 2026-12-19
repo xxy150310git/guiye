@@ -4,19 +4,21 @@
 
 - 访问地址：<https://gy-wiki.cc.cd/>
 - 服务器地址：`zjt.rainplay.cn:59372`（IP 直连 `43.226.59.13:59372`）
-- 客户端：Minecraft **1.21.1 + NeoForge**，必备模组见服务器 QQ 群文件
+- 客户端：Minecraft **1.21.1 + NeoForge**，必备模组见站内 `boot.html`（4 个：JEI、模拟大都市、ldlib2、mezz_config）
 - 服主 QQ：`3648142170`
 
 ## 页面结构
 
 | 文件 | 内容 |
 | --- | --- |
-| `index.html` | 首页：实时状态面板、服务器地图、联系方式、命令行查询脚本 |
-| `rules.html` | 服务器规定：卡服 / 物品 / 铁路 / 地铁 / 城镇 / 行为 / 处罚 |
+| `index.html` | 首页：实时状态面板、在线趋势、下载与**城镇建设**入口、服务器地图、联系方式、命令行查询脚本 |
+| `boot.html` | 客户端下载：4 个模组清单、两种安装方式、报错排查 |
+| `rules.html` | 服务器规定：卡服 / 物品 / **城镇（12 条，模拟大都市）** / 铁路 / 地铁 / 行为 / 处罚，共 41 条 |
+| `train-no.html` | 铁路车次号命名规则（字母 + 3 位数字 + 在线解析工具） |
 | `players.html` | 服务器玩家名单：服主、管理员与玩家 |
 | `map.html` | **服务器地图**：坐标网格、拖拽缩放、两点测距、1024/512 格覆盖圈 |
 | `news-nye.html` | **公告：归野跨年专列（2026-12-31）**，首页新闻卡片指向此页 |
-| `faq.html` | 常见问题：进服、模组、状态查询、规则与联系 |
+| `faq.html` | 常见问题：进服、模组、**城镇建设**、状态查询、规则与联系 |
 | `img/` | 活动海报等图片资源 |
 | `css/style.css` | 全站共用样式 |
 | `js/config.js` | **站点配置（改信息优先改这里）** |
@@ -100,7 +102,7 @@ map: {
 1. 复制 `news-nye.html` 改名（例如 `news-2027-spring.html`），替换正文与海报。
 2. 图片放进 `img/`，建议宽度 800～1080，控制在 500 KB 内。
 3. 改 `index.html` 里「服务器新闻」卡片：海报 `src`、标题、日期、摘要、`href` 全部指向新页面。
-4. 需要的话在侧边栏「快捷」加一项入口（五个页面都有一份，改的时候一起改）。
+4. 需要的话在侧边栏「快捷」加一项入口（8 个页面都有一份，改的时候一起改）。
 
 > 首页新闻卡片用的是 `.news-feature` + `.nf-poster` / `.nf-title` / `.nf-lead` / `.nf-times` 这套类名；
 > 公告页用的是 `.news-hero`、`.np-h2`、`.tl`（时间轴）、`.todo-grid`、`.np-warn`、`.np-quote`、`.np-meta-box`，样式都在 `css/style.css`。
@@ -109,8 +111,9 @@ map: {
 
 - 规则以「篇」为单位，每篇是一个 `.accordion-item`，篇内每条规则是一个 `.rule-card`。
 - 新增一篇：复制任意 `.accordion-item`，同时修改头部 `data-target` 与对应 `.accordion-body` 的 `id`（两处必须一致）。
-- 支持锚点直达：`rules.html#acc-rail` 会自动展开并滚动到「铁路篇」。
-  现有锚点：`acc-kafu`、`acc-item`、`acc-rail`、`acc-metro`、`acc-town`、`acc-behavior`、`acc-punish`。
+- 支持锚点直达：`rules.html#acc-town` 会自动展开并滚动到「城镇篇」（核心玩法，12 条，模拟大都市）。
+  现有锚点：`acc-kafu`、`acc-item`、`acc-town`、`acc-rail`、`acc-metro`、`acc-behavior`、`acc-punish`。
+- 当前侧边栏与首页均同时保留「城镇规划」和「铁路规划」入口；车次号专页保留，铁路/地铁规则不再绑定机械动力模组。
 - FAQ 同样支持锚点，如 `faq.html#faq-mod` 直达「必备模组在哪里下载」。
 - 玩家名单在 `players.html`，新增玩家时复制一个 `.player-card` 块，并同步修改顶部四张统计卡片里的数字。
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>归野 · 服务器 Wiki</title>
-    <meta name="description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、规则与玩家名录。" />
+    <meta name="description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、城镇建设（模拟大都市）玩法、规则与玩家名录。" />
     <!-- 分享卡片：QQ / 微信 / Twitter 抓取这一组 -->
     <link rel="canonical" href="https://gy-wiki.cc.cd/" />
     <meta name="theme-color" content="#1e2229" />
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="归野 Wiki" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="归野 · 生存服务器" />
-    <meta property="og:description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、规则与玩家名录。" />
+    <meta property="og:description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、城镇建设（模拟大都市）玩法、规则与玩家名录。" />
     <meta property="og:url" content="https://gy-wiki.cc.cd/" />
     <meta property="og:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="归野 · 生存服务器" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="归野 · 生存服务器" />
-    <meta name="twitter:description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、规则与玩家名录。" />
+    <meta name="twitter:description" content="归野 · 我的世界生存服务器 Wiki：服务器状态、城镇建设（模拟大都市）玩法、规则与玩家名录。" />
     <meta name="twitter:image" content="https://gy-wiki.cc.cd/img/og-cover.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -50,7 +50,7 @@
         <div class="sidebar-brand">
             <i class="fas fa-cube"></i>
             <span>归野 Wiki</span>
-            <small>v3.6</small>
+            <small>v3.7</small>
         </div>
 
         <nav class="sidebar-nav">
@@ -70,6 +70,7 @@
                 <a href="news-nye.html"><i class="fas fa-train"></i> 跨年专列</a>
                 <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>
                 <a href="rules.html#acc-kafu"><i class="fas fa-fighter-jet"></i> 飞行载具限高</a>
+                <a href="rules.html#acc-town"><i class="fas fa-city"></i> 城镇规划</a>
                 <a href="rules.html#acc-rail"><i class="fas fa-drafting-compass"></i> 铁路规划</a>
                 <a href="rules.html#acc-punish"><i class="fas fa-clipboard-list"></i> 举报与申诉</a>
             </div>
@@ -224,6 +225,44 @@
                         <span>
                             <span class="dl-btn-main">安装教程</span>
                             <span class="dl-btn-sub">不会装点这里</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 城镇建设入口 -->
+            <section class="dl-panel town-panel" id="townPanel">
+                <div class="dl-head">
+                    <div class="dl-icon"><i class="fas fa-city"></i></div>
+                    <div>
+                        <div class="dl-title">本季主角 · 城镇建设</div>
+                        <p class="dl-desc">
+                            新周目围绕 <b>模拟大都市</b> 展开：放下城市核心、认领区块、招募居民 NPC，
+                            从一条路、一栋楼开始建起自己的城镇。<br />
+                            城镇登记、道路与分区、NPC 管理、资金物流等规则，请先看 <b>城镇篇</b>。
+                        </p>
+                    </div>
+                </div>
+                <div class="dl-actions">
+                    <a class="dl-btn primary" href="rules.html#acc-town">
+                        <i class="fas fa-book-open"></i>
+                        <span>
+                            <span class="dl-btn-main">城镇篇规则</span>
+                            <span class="dl-btn-sub">登记 · 分区 · NPC · 资金</span>
+                        </span>
+                    </a>
+                    <a class="dl-btn" href="boot.html">
+                        <i class="fas fa-cubes"></i>
+                        <span>
+                            <span class="dl-btn-main">模拟大都市模组</span>
+                            <span class="dl-btn-sub">客户端下载与安装</span>
+                        </span>
+                    </a>
+                    <a class="dl-btn" href="map.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>
+                            <span class="dl-btn-main">规划地图</span>
+                            <span class="dl-btn-sub">测距与 1024 / 512 覆盖圈</span>
                         </span>
                     </a>
                 </div>
@@ -517,6 +556,7 @@
                         <div class="card-title"><i class="fas fa-rocket"></i> 快速链接</div>
                         <div class="card-body">
                             <div class="quick-links">
+                                <a href="rules.html#acc-town"><i class="fas fa-city"></i> 城镇建设</a>
                                 <a href="rules.html"><i class="fas fa-gavel"></i> 服务器规则</a>
                                 <a href="train-no.html"><i class="fas fa-hashtag"></i> 车次号规则</a>
                                 <a href="https://v.wjx.cn/vm/YYvvb5z.aspx" target="_blank"><i class="fas fa-pen-fancy"></i> 区块加载申请</a>

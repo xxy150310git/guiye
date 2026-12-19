@@ -4,7 +4,7 @@
 
 用法：python tools/build_search_index.py
 在仓库根目录执行，会：
-  1. 依次为 rules.html 里 38 个 .rule-card 补 id="rule-N"（幂等，已存在则跳过）
+  1. 依次为 rules.html 里所有 .rule-card 补 id="rule-N"（幂等，已存在则跳过）
   2. 解析各页面，输出 search-index.json
 """
 import io
@@ -125,6 +125,7 @@ MANUAL = {
         ("命令行查询服务器状态", "codeBlock", "用 Python 脚本调用 mcstatus 接口查询状态，可改 SERVER_HOST 与 SERVER_PORT"),
         ("联系方式", None, "服主 xxy150310 QQ 3648142170，管理员 YuanHollow，玩家群 1031857340"),
         ("服务器新闻", None, "归野跨年专列 12 月 31 日 19:30 发车，年度评比、烟花大会、礼物交换"),
+        ("城镇建设 · 模拟大都市", "townPanel", "新周目核心玩法：放置城市核心创建城镇、认领区块、建造箱放置建筑、招募居民 NPC；附城镇篇规则、模拟大都市模组下载与规划地图入口"),
     ],
     "boot.html": [
         ("客户端下载", None, "完整模组包 zip 41.9MB 与启动器一键包 mrpack 1.2KB，Minecraft 1.21.1 NeoForge 21.1.251 共 4 个模组：JEI 物品管理器、模拟大都市 New-Sim-U-Kraft、ldlib2、mezz_config；旧版模组包已作废"),

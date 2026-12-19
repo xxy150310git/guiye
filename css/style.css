@@ -2258,6 +2258,18 @@ body {
     border-color: transparent;
 }
 
+/* ===== 城镇建设入口（首页，复用 .dl-panel 结构） ===== */
+.town-panel {
+    border-left-color: #2da44e;
+}
+.town-panel .dl-icon {
+    background: linear-gradient(135deg, #1a7f37, #56d364);
+    box-shadow: 0 4px 12px rgba(45, 164, 78, 0.32);
+}
+.town-panel .dl-btn.primary {
+    background: linear-gradient(135deg, #1a7f37, #2da44e);
+}
+
 @media (max-width: 720px) {
     .dl-panel {
         flex-direction: column;
