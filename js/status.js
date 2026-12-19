@@ -10,7 +10,7 @@
     var OPT = CFG.status || {};
 
     var HOST = SRV.host || 'zjt.rainplay.cn';
-    var PORT = SRV.port || 19532;
+    var PORT = SRV.port || 59372;
     var REFRESH = (OPT.refreshSeconds || 60) * 1000;
     var SLOTS = OPT.slots || 7;          // 接口没给上限时的兜底席位数
     var TIMEOUT = OPT.timeoutMs || 8000;

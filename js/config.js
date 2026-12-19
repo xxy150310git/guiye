@@ -6,7 +6,7 @@ window.WIKI_CONFIG = {
     /* ---------- 服务器连接信息 ---------- */
     server: {
         host: 'zjt.rainplay.cn',   // 主域名
-        port: 19532,               // 端口
+        port: 59372,               // 端口
         ip: '43.226.59.13',        // 备用 IP 直连
         version: '1.21.1',         // 客户端版本
         loader: 'NeoForge',        // 模组加载器
@@ -51,18 +51,18 @@ window.WIKI_CONFIG = {
     /* ---------- 客户端下载 ---------- */
     /* 改版本号与链接即可全站同步；具体模组清单在 download/manifest.json */
     download: {
-        version: '2.1',
+        version: '2.2',
         mcVersion: '1.21.1',
         loader: 'NeoForge 21.1.251',
-        modCount: 36,
-        totalSize: '148 MB',
+        modCount: 40,
+        totalSize: '189 MB',
         // 完整包（超 100MB，托管在 GitHub Release）
-        zipUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.1/guiye-client-pack-v2.1.zip',
-        zipSize: '147 MB',
+        zipUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.2/guiye-client-pack-v2.2.zip',
+        zipSize: '189 MB',
         zipSha1: '',
         // 启动器一键导入包（同一 Release 附件）
-        mrpackUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.1/guiye-pack-v2.1.mrpack',
-        mrpackSize: '27.6 MB',
+        mrpackUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.2/guiye-pack-v2.2.mrpack',
+        mrpackSize: '68.1 MB',
         manifestUrl: 'download/manifest.json'
     },
 

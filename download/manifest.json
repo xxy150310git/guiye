@@ -1,18 +1,18 @@
 {
- "version": "2.1",
+ "version": "2.2",
  "mc": "1.21.1",
  "loader": "NeoForge 21.1.251",
- "count": 36,
- "total": 154322373,
+ "count": 40,
+ "total": 198251700,
  "zip": {
-  "file": "归野客户端模组包-v2.1.zip",
-  "size": 154330193,
-  "sha1": "7e537672f3e1109ec66ee77d980a6a98129a08f6"
+  "file": "归野客户端模组包-v2.2.zip",
+  "size": 198260425,
+  "sha1": "922e18aa02859c537dc8458f61ad189fb7f8f399"
  },
  "mrpack": {
-  "file": "归野整合包-v2.1.mrpack",
-  "size": 28976193,
-  "sha1": "03b72da56f47f8b11d67d4c2e15f459a5dd1804c"
+  "file": "归野整合包-v2.2.mrpack",
+  "size": 71400023,
+  "sha1": "86b5711bb34d0ff6c43367f6bb975661afe4fdb7"
  },
  "mods": [
   {
@@ -23,6 +23,11 @@
   {
    "name": "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
    "size": 30207268,
+   "source": "modrinth"
+  },
+  {
+   "name": "[新：模拟大都市] New-Sim-U-Kraft-2.3.1-neoforge-1.21.1.jar",
+   "size": 27981486,
    "source": "modrinth"
   },
   {
@@ -41,9 +46,19 @@
    "source": "modrinth"
   },
   {
+   "name": "ldlib2-neoforge-1.21.1-2.2.51-all.jar",
+   "size": 8495818,
+   "source": "modrinth"
+  },
+  {
    "name": "kotlinforforge-5.12.0-all.jar",
    "size": 7279276,
    "source": "bundle"
+  },
+  {
+   "name": "[JEI物品管理器] jei-1.21.1-neoforge-19.76.1.484.jar",
+   "size": 7104181,
+   "source": "modrinth"
   },
   {
    "name": "【农夫乐事】FarmersDelight-1.21.1-1.3.4.jar",
@@ -163,6 +178,11 @@
   {
    "name": "ImmediatelyFast-NeoForge-1.6.13+1.21.1.jar",
    "size": 362740,
+   "source": "modrinth"
+  },
+  {
+   "name": "mezz_config-1.21.1-neoforge-0.7.5-standalone.jar",
+   "size": 347842,
    "source": "modrinth"
   },
   {
