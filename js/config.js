@@ -51,18 +51,18 @@ window.WIKI_CONFIG = {
     /* ---------- 客户端下载 ---------- */
     /* 改版本号与链接即可全站同步；具体模组清单在 download/manifest.json */
     download: {
-        version: '2.2',
+        version: '2.3',
         mcVersion: '1.21.1',
         loader: 'NeoForge 21.1.251',
-        modCount: 40,
-        totalSize: '189 MB',
+        modCount: 4,
+        totalSize: '41.9 MB',
         // 完整包（超 100MB，托管在 GitHub Release）
-        zipUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.2/guiye-client-pack-v2.2.zip',
-        zipSize: '189 MB',
+        zipUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.3/guiye-client-pack-v2.3.zip',
+        zipSize: '41.9 MB',
         zipSha1: '',
         // 启动器一键导入包（同一 Release 附件）
-        mrpackUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.2/guiye-pack-v2.2.mrpack',
-        mrpackSize: '68.1 MB',
+        mrpackUrl: 'https://github.com/xxy150310git/guiye/releases/download/client-pack-v2.3/guiye-pack-v2.3.mrpack',
+        mrpackSize: '1.2 KB',
         manifestUrl: 'download/manifest.json'
     },
 

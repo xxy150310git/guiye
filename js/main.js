@@ -283,5 +283,5 @@
     setText('dlLoader', cfg.loader);
     setText('dlModCount', cfg.modCount);
     setText('dlZipSize', cfg.zipSize + ' · 解压即用');
-    setText('dlMrpackSize', cfg.mrpackSize + ' · 自动补齐');
+    setText('dlMrpackSize', cfg.mrpackSize + ' · 自动下载');
 })();

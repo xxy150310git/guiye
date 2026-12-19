@@ -127,11 +127,11 @@ MANUAL = {
         ("服务器新闻", None, "归野跨年专列 12 月 31 日 19:30 发车，年度评比、烟花大会、礼物交换"),
     ],
     "boot.html": [
-        ("客户端下载", None, "完整模组包 zip 189MB 与启动器一键包 mrpack 68.1MB，Minecraft 1.21.1 NeoForge 21.1.251 共 40 个模组，新增 JEI 物品管理器与模拟大都市 New-Sim-U-Kraft"),
+        ("客户端下载", None, "完整模组包 zip 41.9MB 与启动器一键包 mrpack 1.2KB，Minecraft 1.21.1 NeoForge 21.1.251 共 4 个模组：JEI 物品管理器、模拟大都市 New-Sim-U-Kraft、ldlib2、mezz_config；旧版模组包已作废"),
         ("安装方式一：解压覆盖", None, "装好 NeoForge 1.21.1，把 mods 文件夹拖进 .minecraft 游戏目录，启动后添加服务器地址"),
-        ("安装方式二：启动器导入 mrpack", None, "HMCL PCL Prism Launcher 直接导入整合包，自动下载 34 个社区模组，其余 6 个随包内置（含 ldlib2、mezz_config 前置）"),
-        ("模组清单", "modSearch", "40 个模组的完整清单，含 JEI、模拟大都市 New-Sim-U-Kraft、ldlib2、mezz_config，可按名称搜索，标注自制、随包、社区来源"),
-        ("报错排查", None, "Missing or unsupported mods、Incompatible mod set、Outdated client、Kotlin 报错、卡在正在连接、地形缺失、内存不足、文件名乱码"),
+        ("安装方式二：启动器导入 mrpack", None, "HMCL PCL Prism Launcher 直接导入整合包，自动从 Modrinth 下载 4 个模组；旧版整合包已作废，安装前先清空 mods"),
+        ("模组清单", "modSearch", "4 个模组的完整清单：JEI、模拟大都市 New-Sim-U-Kraft、ldlib2、mezz_config，可按名称搜索"),
+        ("报错排查", None, "Missing or unsupported mods、Incompatible mod set、Outdated client、缺少 mezz_config、卡在正在连接、模拟大都市启动失败、内存不足、文件名乱码"),
     ],
     "players.html": [
         ("玩家名单", None, "服主 xxy150310，管理员 YuanHollow，以及长期活跃玩家名录"),
