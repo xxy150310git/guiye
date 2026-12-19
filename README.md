@@ -64,7 +64,7 @@ window.WIKI_CONFIG = {
 ```js
 var MAP_DATA = {
     pois: [
-        { name: '主城 / 出生点', x: 0, z: 0, type: 'spawn', desc: '说明文字' }
+        { name: '主城 / 出生点', x: 72, z: 32, type: 'spawn', desc: '说明文字' }
     ],
     lines: [
         { name: '东西干线', type: 'rail', points: [[-2000, 0], [0, 0], [2000, 0]] }

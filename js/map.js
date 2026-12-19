@@ -19,10 +19,10 @@
         pois: [
             {
                 name: '主城 / 出生点',
-                x: 0,
-                z: 0,
+                x: 72,
+                z: 32,
                 type: 'spawn',
-                desc: '全服默认出生点与中央广场所在，坐标 0, 64, 0。新人第一次进服会被送到这里。'
+                desc: '全服默认出生点与中央广场所在，坐标 X=72、Z=32。新人第一次进服会被送到这里。'
             }
             /* 补充示例（去掉注释即可生效）：
             , {
@@ -109,7 +109,7 @@
     var MIN_SCALE = 0.05;
     var MAX_SCALE = 14;
 
-    var view = { x: 0, z: 0, scale: DEFAULT_SCALE };
+    var view = { x: 72, z: 32, scale: DEFAULT_SCALE };
     var W = 0, H = 0, dpr = 1;
 
     var tool = 'pan';
@@ -829,8 +829,8 @@
     if (btnZoomOut) btnZoomOut.addEventListener('click', function () { zoomAt(W / 2, H / 2, 1 / 1.35); });
     if (btnReset) {
         btnReset.addEventListener('click', function () {
-            view.x = 0;
-            view.z = 0;
+            view.x = 72;
+            view.z = 32;
             view.scale = DEFAULT_SCALE;
             setTip('已回到主城视图');
             draw();
